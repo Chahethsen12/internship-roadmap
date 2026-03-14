@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chaheth's Internship Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07090f;--bg2:#0d1120;--bg3:#111827;--card:#131c2e;--card2:#1a2540;
+  --border:#1e2d4a;--border2:#2a3f6a;
+  --cyan:#00d4ff;--cyan2:#00a8cc;--violet:#7c3aed;--violet2:#6d28d9;
+  --green:#10b981;--amber:#f59e0b;--red:#ef4444;--pink:#ec4899;
+  --txt:#e2e8f0;--txt2:#94a3b8;--txt3:#64748b;
+  --font:'Space Mono',monospace;--font2:'Syne',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;background:var(--bg);color:var(--txt);font-family:var(--font);font-size:14px;}
+::-webkit-scrollbar{width:6px;height:6px;}
+::-webkit-scrollbar-track{background:var(--bg2);}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+
+/* ===== LOGIN ===== */
+#login-screen{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:1000;
+  background-image:radial-gradient(ellipse at 20% 20%, rgba(0,212,255,.07) 0%, transparent 60%),
+  radial-gradient(ellipse at 80% 80%, rgba(124,58,237,.07) 0%, transparent 60%);
+}
+.login-card{background:var(--card);border:1px solid var(--border2);border-radius:16px;padding:48px 40px;width:420px;max-width:95vw;
+  box-shadow:0 0 60px rgba(0,212,255,.1),0 0 120px rgba(124,58,237,.05);}
+.login-logo{font-family:var(--font2);font-size:28px;font-weight:800;color:var(--cyan);letter-spacing:-1px;margin-bottom:4px;}
+.login-sub{color:var(--txt3);font-size:12px;margin-bottom:36px;}
+.login-card label{display:block;color:var(--txt2);font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.login-card input{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;color:var(--txt);font-family:var(--font);font-size:14px;outline:none;transition:.2s;}
+.login-card input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,212,255,.1);}
+.login-field{margin-bottom:20px;}
+.btn-login{width:100%;background:linear-gradient(135deg,var(--cyan),var(--violet));border:none;border-radius:8px;padding:14px;color:#fff;font-family:var(--font2);font-size:15px;font-weight:700;cursor:pointer;margin-top:8px;transition:.2s;letter-spacing:.5px;}
+.btn-login:hover{opacity:.9;transform:translateY(-1px);}
+.login-err{color:var(--red);font-size:12px;margin-top:12px;text-align:center;display:none;}
+
+/* ===== APP SHELL ===== */
+#app{display:none;height:100vh;overflow:hidden;}
+.sidebar{position:fixed;left:0;top:0;height:100%;width:220px;background:var(--bg2);border-right:1px solid var(--border);padding:0;display:flex;flex-direction:column;z-index:100;}
+.sidebar-logo{padding:20px 20px 16px;border-bottom:1px solid var(--border);}
+.sidebar-logo .name{font-family:var(--font2);font-weight:800;font-size:16px;color:var(--cyan);}
+.sidebar-logo .role{font-size:10px;color:var(--txt3);margin-top:2px;}
+.sidebar-sprint{padding:12px 20px;background:rgba(0,212,255,.05);border-bottom:1px solid var(--border);font-size:11px;color:var(--cyan);}
+.sidebar-nav{flex:1;overflow-y:auto;padding:8px 0;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 20px;cursor:pointer;color:var(--txt2);font-size:12px;transition:.15s;border-left:3px solid transparent;}
+.nav-item:hover{color:var(--txt);background:rgba(255,255,255,.03);}
+.nav-item.active{color:var(--cyan);background:rgba(0,212,255,.06);border-left-color:var(--cyan);}
+.nav-item .icon{font-size:16px;width:20px;text-align:center;}
+.sidebar-bottom{padding:16px 20px;border-top:1px solid var(--border);}
+.btn-settings{width:100%;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--txt2);cursor:pointer;font-size:12px;font-family:var(--font);display:flex;align-items:center;gap:8px;transition:.15s;}
+.btn-settings:hover{border-color:var(--cyan);color:var(--cyan);}
+.main{margin-left:220px;height:100vh;overflow-y:auto;padding:24px 28px;}
+.page{display:none;}
+.page.active{display:block;}
+.page-title{font-family:var(--font2);font-size:22px;font-weight:800;color:var(--txt);margin-bottom:4px;}
+.page-sub{color:var(--txt3);font-size:12px;margin-bottom:24px;}
+
+/* ===== CARDS ===== */
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;}
+.card-title{font-family:var(--font2);font-size:13px;font-weight:700;color:var(--txt2);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+
+/* ===== STAT CARDS ===== */
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center;}
+.stat-num{font-family:var(--font2);font-size:32px;font-weight:800;color:var(--cyan);}
+.stat-label{color:var(--txt3);font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-top:4px;}
+
+/* ===== READINESS BARS ===== */
+.track-row{margin-bottom:14px;}
+.track-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.track-name{font-size:12px;color:var(--txt);}
+.track-meta{display:flex;align-items:center;gap:8px;}
+.track-pct{font-size:12px;font-weight:700;color:var(--cyan);}
+.track-badge{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:600;}
+.badge-urgent{background:rgba(239,68,68,.15);color:var(--red);}
+.badge-soon{background:rgba(245,158,11,.15);color:var(--amber);}
+.badge-mod{background:rgba(99,102,241,.15);color:#818cf8;}
+.badge-later{background:rgba(100,116,139,.15);color:var(--txt3);}
+.bar-track{height:8px;background:var(--border);border-radius:4px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:4px;transition:width 1s ease;background:linear-gradient(90deg,var(--cyan),var(--violet));}
+
+/* ===== TABLES ===== */
+.tbl-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:12px;}
+th{background:var(--bg3);color:var(--txt3);text-transform:uppercase;letter-spacing:.8px;font-size:10px;padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);}
+td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--txt2);vertical-align:top;}
+tr:hover td{background:rgba(255,255,255,.02);}
+.status-badge{padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;display:inline-block;white-space:nowrap;}
+.s-done{background:rgba(16,185,129,.15);color:var(--green);}
+.s-progress{background:rgba(245,158,11,.15);color:var(--amber);}
+.s-pending{background:rgba(100,116,139,.15);color:var(--txt3);}
+.s-skipped{background:rgba(239,68,68,.1);color:var(--red);}
+.s-applied{background:rgba(16,185,129,.15);color:var(--green);}
+.s-screen{background:rgba(99,102,241,.15);color:#818cf8;}
+.s-interview{background:rgba(245,158,11,.15);color:var(--amber);}
+.s-offer{background:rgba(236,72,153,.15);color:var(--pink);}
+.s-rejected{background:rgba(239,68,68,.1);color:var(--red);}
+.s-notapplied{background:rgba(100,116,139,.1);color:var(--txt3);}
+.edit-btn{background:none;border:1px solid var(--border);border-radius:6px;padding:3px 8px;color:var(--txt3);cursor:pointer;font-size:10px;font-family:var(--font);transition:.15s;}
+.edit-btn:hover{border-color:var(--cyan);color:var(--cyan);}
+
+/* ===== PROGRESS SUMMARY ===== */
+.progress-summary{display:flex;gap:16px;margin-bottom:20px;}
+.ps-box{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:14px 20px;text-align:center;flex:1;}
+.ps-num{font-family:var(--font2);font-size:24px;font-weight:800;}
+.ps-label{font-size:10px;color:var(--txt3);text-transform:uppercase;letter-spacing:.8px;margin-top:2px;}
+.progress-bar-wrap{background:var(--border);border-radius:4px;height:6px;margin-top:8px;}
+.progress-bar{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--green),var(--cyan));transition:width .8s ease;}
+
+/* ===== SPRINT COUNTDOWN ===== */
+.sprint-week{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:10px;display:flex;align-items:center;gap:16px;}
+.sprint-week.current{border-color:var(--cyan);background:rgba(0,212,255,.04);}
+.sprint-week.done{opacity:.5;}
+.week-num{font-family:var(--font2);font-weight:800;font-size:18px;color:var(--cyan);min-width:70px;}
+.week-dates{font-size:11px;color:var(--txt3);margin-bottom:4px;}
+.week-focus{font-size:12px;color:var(--txt);}
+.week-status{margin-left:auto;font-size:11px;padding:4px 12px;border-radius:20px;}
+.w-current{background:rgba(0,212,255,.15);color:var(--cyan);}
+.w-upcoming{background:rgba(100,116,139,.1);color:var(--txt3);}
+.w-done{background:rgba(16,185,129,.1);color:var(--green);}
+.days-pill{background:var(--card2);border-radius:6px;padding:4px 10px;font-size:11px;color:var(--txt2);min-width:70px;text-align:center;}
+
+/* ===== MILESTONES ===== */
+.milestone-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);}
+.milestone-row:last-child{border-bottom:none;}
+.milestone-check{width:20px;height:20px;border-radius:50%;border:2px solid var(--border2);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.2s;}
+.milestone-check.done{background:var(--green);border-color:var(--green);}
+.milestone-check.done::after{content:'✓';color:#fff;font-size:10px;}
+.milestone-text{flex:1;font-size:12px;color:var(--txt);}
+.milestone-date{font-size:11px;color:var(--txt3);}
+.milestone-days{font-size:11px;color:var(--cyan);}
+
+/* ===== DAILY HABITS ===== */
+.habits-grid{overflow-x:auto;}
+.habits-table{min-width:700px;}
+.habit-check{width:28px;height:28px;border-radius:6px;border:1.5px solid var(--border2);cursor:pointer;background:none;display:inline-flex;align-items:center;justify-content:center;transition:.15s;font-size:14px;}
+.habit-check.done{background:var(--green);border-color:var(--green);}
+.habit-check:hover:not(.done){border-color:var(--cyan);}
+.week-row-sep td{background:var(--bg3);color:var(--txt3);font-size:10px;text-transform:uppercase;letter-spacing:1px;padding:6px 12px;}
+
+/* ===== LEETCODE ===== */
+.lc-card{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px;}
+.lc-stat{background:var(--card2);border-radius:8px;padding:16px;text-align:center;}
+.lc-big{font-family:var(--font2);font-size:28px;font-weight:800;}
+.lc-easy{color:var(--green);}
+.lc-medium{color:var(--amber);}
+.lc-hard{color:var(--red);}
+.solved-dot{width:8px;height:8px;border-radius:50%;display:inline-block;}
+.difficulty-e{background:rgba(16,185,129,.15);color:var(--green);}
+.difficulty-m{background:rgba(245,158,11,.15);color:var(--amber);}
+.difficulty-h{background:rgba(239,68,68,.1);color:var(--red);}
+
+/* ===== COMPANIES ===== */
+.company-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+.filter-btn{background:var(--card2);border:1px solid var(--border);border-radius:20px;padding:6px 14px;color:var(--txt2);cursor:pointer;font-size:11px;font-family:var(--font);transition:.15s;}
+.filter-btn:hover,.filter-btn.active{border-color:var(--cyan);color:var(--cyan);background:rgba(0,212,255,.06);}
+.search-box{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--txt);font-family:var(--font);font-size:13px;outline:none;width:280px;margin-bottom:16px;}
+.search-box:focus{border-color:var(--cyan);}
+.tier1{color:#ffd700;}
+.tier2{color:#c0c0c0;}
+.tier3{color:#cd7f32;}
+.startup-c{color:var(--cyan);}
+.bank-c{color:var(--green);}
+.telecom-c{color:var(--violet);}
+
+/* ===== AI CHAT ===== */
+.chat-layout{display:flex;gap:16px;height:calc(100vh - 140px);}
+.chat-main{flex:1;display:flex;flex-direction:column;min-width:0;}
+.chat-sidebar{width:240px;display:flex;flex-direction:column;gap:12px;}
+.chat-messages{flex:1;overflow-y:auto;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px;}
+.chat-input-row{display:flex;gap:8px;}
+.chat-input{flex:1;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px 16px;color:var(--txt);font-family:var(--font);font-size:13px;outline:none;resize:none;height:50px;}
+.chat-input:focus{border-color:var(--cyan);}
+.btn-send{background:linear-gradient(135deg,var(--cyan),var(--violet));border:none;border-radius:10px;width:50px;cursor:pointer;font-size:18px;transition:.2s;}
+.btn-send:hover{opacity:.85;}
+.msg{margin-bottom:16px;}
+.msg-user{display:flex;justify-content:flex-end;}
+.msg-ai{display:flex;gap:10px;}
+.msg-bubble{max-width:80%;padding:10px 14px;border-radius:12px;font-size:12px;line-height:1.7;}
+.msg-user .msg-bubble{background:linear-gradient(135deg,rgba(0,212,255,.2),rgba(124,58,237,.2));border:1px solid rgba(0,212,255,.2);color:var(--txt);}
+.msg-ai .msg-bubble{background:var(--card2);border:1px solid var(--border);color:var(--txt);}
+.msg-avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--violet));display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
+.provider-indicator{font-size:10px;color:var(--txt3);margin-top:4px;display:flex;align-items:center;gap:4px;}
+.provider-dot{width:6px;height:6px;border-radius:50%;background:var(--green);}
+.api-key-input{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:8px 10px;color:var(--txt);font-family:var(--font);font-size:11px;outline:none;}
+.api-key-input:focus{border-color:var(--cyan);}
+.api-label{font-size:10px;color:var(--txt3);margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;}
+.api-status{width:6px;height:6px;border-radius:50%;background:var(--txt3);}
+.api-status.ok{background:var(--green);}
+.api-item{margin-bottom:12px;}
+.provider-order{font-size:11px;color:var(--txt3);line-height:1.8;padding:10px;background:var(--bg2);border-radius:8px;}
+
+/* ===== MODALS ===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:500;display:none;align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--card);border:1px solid var(--border2);border-radius:16px;padding:28px;width:500px;max-width:95vw;max-height:85vh;overflow-y:auto;}
+.modal-title{font-family:var(--font2);font-size:16px;font-weight:800;color:var(--txt);margin-bottom:20px;display:flex;justify-content:space-between;}
+.modal-close{background:none;border:none;color:var(--txt3);cursor:pointer;font-size:18px;}
+.form-row{margin-bottom:14px;}
+.form-row label{display:block;font-size:11px;color:var(--txt2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;}
+.form-row input,.form-row select,.form-row textarea{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--txt);font-family:var(--font);font-size:13px;outline:none;}
+.form-row input:focus,.form-row select:focus,.form-row textarea:focus{border-color:var(--cyan);}
+.form-row select option{background:var(--bg2);}
+.btn-primary{background:linear-gradient(135deg,var(--cyan),var(--violet));border:none;border-radius:8px;padding:10px 20px;color:#fff;font-family:var(--font2);font-weight:700;cursor:pointer;font-size:13px;transition:.2s;}
+.btn-primary:hover{opacity:.9;}
+.btn-sec{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:10px 20px;color:var(--txt2);font-family:var(--font);cursor:pointer;font-size:12px;transition:.2s;}
+.btn-sec:hover{border-color:var(--cyan);color:var(--cyan);}
+.modal-actions{display:flex;gap:10px;margin-top:20px;}
+
+/* ===== ROADMAP ===== */
+.phase-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:12px;}
+.phase-header{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.track-pill{font-size:10px;padding:3px 10px;border-radius:20px;font-weight:700;}
+.tp-swe{background:rgba(0,212,255,.15);color:var(--cyan);}
+.tp-ai{background:rgba(124,58,237,.15);color:#a78bfa);}
+.tp-devops{background:rgba(16,185,129,.15);color:var(--green);}
+.tp-qa{background:rgba(245,158,11,.15);color:var(--amber);}
+.tp-data{background:rgba(236,72,153,.15);color:var(--pink);}
+.tp-sec{background:rgba(239,68,68,.15);color:var(--red);}
+.tp-content{background:rgba(99,102,241,.15);color:#818cf8;}
+.phase-label{font-family:var(--font2);font-weight:700;font-size:13px;color:var(--txt);}
+.phase-week{font-size:11px;color:var(--txt3);}
+.milestone-tag{font-size:11px;color:var(--cyan);background:rgba(0,212,255,.08);border-radius:6px;padding:4px 10px;margin-top:8px;display:inline-block;}
+
+/* ===== APPLICATIONS ===== */
+.app-stats{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;}
+.app-stat{background:var(--card2);border-radius:8px;padding:12px 16px;text-align:center;min-width:80px;}
+.app-stat-n{font-family:var(--font2);font-size:20px;font-weight:800;color:var(--cyan);}
+.app-stat-l{font-size:10px;color:var(--txt3);text-transform:uppercase;letter-spacing:.8px;}
+
+/* ===== NETWORKING ===== */
+.network-template{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:14px;font-size:12px;color:var(--txt2);line-height:1.7;margin-top:12px;}
+
+/* ===== TOAST ===== */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--card);border:1px solid var(--green);border-radius:10px;padding:12px 18px;font-size:12px;color:var(--green);z-index:2000;transform:translateY(80px);opacity:0;transition:.3s;}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast.err{border-color:var(--red);color:var(--red);}
+
+/* ===== TYPING ===== */
+.typing-indicator{display:flex;gap:4px;padding:10px 14px;background:var(--card2);border:1px solid var(--border);border-radius:12px;width:fit-content;margin-bottom:16px;}
+.typing-dot{width:6px;height:6px;background:var(--txt3);border-radius:50%;animation:bounce 1.2s infinite;}
+.typing-dot:nth-child(2){animation-delay:.2s;}
+.typing-dot:nth-child(3){animation-delay:.4s;}
+@keyframes bounce{0%,60%,100%{transform:translateY(0);}30%{transform:translateY(-6px);}}
+
+/* ===== SKILLS ASSESSMENT ===== */
+.skill-bar{height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin-top:4px;}
+.skill-fill{height:100%;border-radius:3px;transition:width .8s;}
+.skill-1{background:var(--red);width:20%;}
+.skill-2{background:var(--amber);width:40%;}
+.skill-3{background:#facc15;width:60%;}
+.skill-4{background:var(--green);width:80%;}
+.skill-5{background:var(--cyan);width:100%;}
+
+/* ===== TAGS ===== */
+.tag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:4px;background:rgba(0,212,255,.1);color:var(--cyan);margin:2px;}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.page.active{animation:fadeIn .3s ease;}
+.animate-in{animation:fadeIn .4s ease forwards;}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .sidebar{width:60px;overflow:hidden;}
+  .sidebar-logo .name,.sidebar-logo .role,.nav-item span,.sidebar-bottom .btn-text,.sidebar-sprint{display:none;}
+  .nav-item{justify-content:center;padding:12px;}
+  .main{margin-left:60px;padding:16px;}
+  .grid4,.grid3,.grid2{grid-template-columns:1fr;}
+  .lc-card{grid-template-columns:1fr;}
+  .chat-layout{flex-direction:column;}
+  .chat-sidebar{width:100%;flex-direction:row;flex-wrap:wrap;}
+  .lc-stat,.lc-card{grid-template-columns:repeat(3,1fr);}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-card">
+    <div class="login-logo">⚡ InternOS</div>
+    <div class="login-sub">Chaheth's 8-Week Internship Command Centre</div>
+    <div class="login-field">
+      <label>Username</label>
+      <input type="text" id="l-user" placeholder="Enter username" autocomplete="username">
+    </div>
+    <div class="login-field">
+      <label>Password</label>
+      <input type="password" id="l-pass" placeholder="Enter password" autocomplete="current-password">
+    </div>
+    <button class="btn-login" onclick="doLogin()">Access Dashboard →</button>
+    <div class="login-err" id="login-err">❌ Invalid credentials. Try again.</div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- APP -->
+<div id="app">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-logo">
+      <div class="name">⚡ InternOS</div>
+      <div class="role">Chaheth · UoB CS 2026</div>
+    </div>
+    <div class="sidebar-sprint" id="sidebar-sprint">🔥 Week 1 · Day <span id="day-count">1</span>/56</div>
+    <nav class="sidebar-nav">
+      <div class="nav-item active" onclick="showPage('dashboard')"><span class="icon">🎯</span><span>Dashboard</span></div>
+      <div class="nav-item" onclick="showPage('progress')"><span class="icon">✅</span><span>Progress</span></div>
+      <div class="nav-item" onclick="showPage('roadmap')"><span class="icon">📅</span><span>Roadmap</span></div>
+      <div class="nav-item" onclick="showPage('applications')"><span class="icon">📨</span><span>Applications</span></div>
+      <div class="nav-item" onclick="showPage('companies')"><span class="icon">🏢</span><span>Companies</span></div>
+      <div class="nav-item" onclick="showPage('sprint')"><span class="icon">📆</span><span>Sprint</span></div>
+      <div class="nav-item" onclick="showPage('habits')"><span class="icon">🏃</span><span>Daily Habits</span></div>
+      <div class="nav-item" onclick="showPage('leetcode')"><span class="icon">💪</span><span>LeetCode</span></div>
+      <div class="nav-item" onclick="showPage('networking')"><span class="icon">🤝</span><span>Networking</span></div>
+      <div class="nav-item" onclick="showPage('chat')"><span class="icon">🤖</span><span>AI Chat</span></div>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="btn-settings" onclick="openSettings()">⚙️ <span class="btn-text">Settings / API Keys</span></button>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- DASHBOARD -->
+    <div class="page active" id="page-dashboard">
+      <div class="page-title">🎯 Internship Dashboard</div>
+      <div class="page-sub">8-Week Sprint · Target: Software Engineering & AI/ML Internship by May 2026</div>
+      <div class="grid4" style="margin-bottom:20px">
+        <div class="stat-card"><div class="stat-num" id="stat-applied">0</div><div class="stat-label">Applied</div></div>
+        <div class="stat-card"><div class="stat-num" id="stat-done">0</div><div class="stat-label">Tasks Done</div></div>
+        <div class="stat-card"><div class="stat-num" id="stat-leet">0</div><div class="stat-label">LeetCode</div></div>
+        <div class="stat-card"><div class="stat-num" id="stat-days">56</div><div class="stat-label">Days Left</div></div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <div class="card-title">📊 Track Readiness</div>
+          <div id="track-readiness"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">🏆 Target Companies</div>
+          <div style="font-size:12px;">
+            <div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border);">
+              <div style="color:var(--txt);font-weight:700">IFS</div>
+              <div style="color:var(--txt3)">Enterprise Software · SWE · DevOps · AI</div>
+              <div style="margin-top:4px"><span class="tag">SWE</span><span class="tag">AI/ML</span><span class="tag">DevOps</span></div>
+            </div>
+            <div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border);">
+              <div style="color:var(--txt);font-weight:700">Sysco LABS</div>
+              <div style="color:var(--txt3)">Technology · E-Commerce · SWE · AI/ML · Data</div>
+              <div style="margin-top:4px"><span class="tag">SWE</span><span class="tag">AI/ML</span><span class="tag">Data</span></div>
+            </div>
+            <div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border);">
+              <div style="color:var(--txt);font-weight:700">WSO2</div>
+              <div style="color:var(--txt3)">Integration / API Platform · SWE · Security</div>
+              <div style="margin-top:4px"><span class="tag">SWE</span><span class="tag">Security</span><span class="tag">DevOps</span></div>
+            </div>
+            <div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border);">
+              <div style="color:var(--txt);font-weight:700">99X Technology</div>
+              <div style="color:var(--txt3)">Software Product Engineering · SWE · QA</div>
+              <div style="margin-top:4px"><span class="tag">SWE</span><span class="tag">QA</span></div>
+            </div>
+            <div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border);">
+              <div style="color:var(--txt);font-weight:700">Calcey Tech</div>
+              <div style="color:var(--txt3)">Software Engineering · SWE · QA</div>
+              <div style="margin-top:4px"><span class="tag">SWE</span><span class="tag">React</span></div>
+            </div>
+            <div>
+              <div style="color:var(--txt);font-weight:700">Zone24x7</div>
+              <div style="color:var(--txt3)">Technology Services · SWE · QA · DevOps</div>
+              <div style="margin-top:4px"><span class="tag">SWE</span><span class="tag">IoT</span><span class="tag">ML</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px;">
+        <div class="card-title">⚡ Overall Sprint Progress</div>
+        <div class="progress-summary" id="progress-summary-dash"></div>
+        <div class="progress-bar-wrap"><div class="progress-bar" id="main-progress-bar" style="width:0%"></div></div>
+        <div style="text-align:center;margin-top:8px;font-size:11px;color:var(--txt3)" id="progress-pct-label">0% Complete</div>
+      </div>
+    </div>
+
+    <!-- PROGRESS TRACKER -->
+    <div class="page" id="page-progress">
+      <div class="page-title">✅ Progress Tracker</div>
+      <div class="page-sub">Update your task status daily. Watch the % rise.</div>
+      <div class="progress-summary" id="progress-summary"></div>
+      <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
+        <button class="filter-btn active" onclick="filterProgress('all',this)">All</button>
+        <button class="filter-btn" onclick="filterProgress('SWE',this)">SWE</button>
+        <button class="filter-btn" onclick="filterProgress('AI / ML',this)">AI / ML</button>
+        <button class="filter-btn" onclick="filterProgress('DevOps',this)">DevOps</button>
+        <button class="filter-btn" onclick="filterProgress('QA & Testing',this)">QA</button>
+        <button class="filter-btn" onclick="filterProgress('Data/DB',this)">Data</button>
+        <button class="filter-btn" onclick="filterProgress('Security',this)">Security</button>
+        <button class="filter-btn" onclick="filterProgress('Content',this)">Content</button>
+      </div>
+      <div class="card">
+        <div class="tbl-wrap">
+          <table id="progress-table">
+            <thead><tr><th>Track</th><th>Week</th><th>Task</th><th>Status</th><th>Date</th><th>Notes</th><th></th></tr></thead>
+            <tbody id="progress-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROADMAP -->
+    <div class="page" id="page-roadmap">
+      <div class="page-title">📅 8-Week Roadmap</div>
+      <div class="page-sub">Week-by-week action plan across all tracks.</div>
+      <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;" id="roadmap-filters"></div>
+      <div id="roadmap-content"></div>
+    </div>
+
+    <!-- APPLICATIONS -->
+    <div class="page" id="page-applications">
+      <div class="page-title">📨 Application Tracker</div>
+      <div class="page-sub">Log every application. Update status after each touchpoint.</div>
+      <div class="app-stats" id="app-stats"></div>
+      <div style="margin-bottom:16px;">
+        <button class="btn-primary" onclick="openAddApp()">+ Log Application</button>
+      </div>
+      <div class="card">
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Company</th><th>Role / Track</th><th>Applied</th><th>Status</th><th>Interview</th><th>Follow-up</th><th>Notes</th><th></th></tr></thead>
+            <tbody id="app-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPANIES -->
+    <div class="page" id="page-companies">
+      <div class="page-title">🏢 Companies to Apply</div>
+      <div class="page-sub">80+ Sri Lanka tech companies. Sorted by tier.</div>
+      <input class="search-box" placeholder="🔍 Search companies..." oninput="filterCompanies(this.value)" id="co-search">
+      <div class="company-filters" id="co-filters"></div>
+      <div class="card">
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Company</th><th>City</th><th>Tier</th><th>Best Tracks</th><th>Tech</th><th>Status</th><th>Priority</th></tr></thead>
+            <tbody id="co-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SPRINT COUNTDOWN -->
+    <div class="page" id="page-sprint">
+      <div class="page-title">📆 Sprint Countdown</div>
+      <div class="page-sub">Sprint Start: 14 March 2026 · Goal: Internship Offers by 9 May 2026</div>
+      <div class="grid2" style="margin-bottom:20px">
+        <div class="card" style="text-align:center">
+          <div style="font-size:48px;font-family:var(--font2);font-weight:800;color:var(--cyan)" id="days-remaining">56</div>
+          <div style="color:var(--txt3);font-size:12px">Days Remaining</div>
+          <div style="margin-top:12px;font-size:11px;color:var(--txt2)">Target: 9 May 2026</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📊 Sprint Health</div>
+          <div id="sprint-health"></div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div>
+          <div style="font-family:var(--font2);font-weight:700;margin-bottom:12px;color:var(--txt)">8-Week Timeline</div>
+          <div id="sprint-weeks"></div>
+        </div>
+        <div>
+          <div style="font-family:var(--font2);font-weight:700;margin-bottom:12px;color:var(--txt)">🏆 Milestones</div>
+          <div class="card" id="milestones-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAILY HABITS -->
+    <div class="page" id="page-habits">
+      <div class="page-title">🏃 Daily Habit Tracker</div>
+      <div class="page-sub">Mark ✅ each day. Build the streak. 56-day challenge.</div>
+      <div style="display:flex;gap:12px;margin-bottom:20px;" id="habit-summary"></div>
+      <div class="card">
+        <div class="habits-grid">
+          <table class="habits-table">
+            <thead>
+              <tr>
+                <th>Date</th><th>Week</th>
+                <th>💻 LeetCode</th><th>📖 Theory</th><th>📨 Apply/Follow</th>
+                <th>🛠️ Project</th><th>🌐 LinkedIn</th><th>✅ Tracker</th>
+              </tr>
+            </thead>
+            <tbody id="habits-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEETCODE -->
+    <div class="page" id="page-leetcode">
+      <div class="page-title">💪 LeetCode Log</div>
+      <div class="page-sub">Target: 85+ problems by Week 8. Build the streak.</div>
+      <div class="lc-card" id="lc-stats"></div>
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-title">📊 Target Milestones</div>
+        <div id="lc-milestones"></div>
+      </div>
+      <div style="margin-bottom:16px;">
+        <button class="btn-primary" onclick="openAddLC()">+ Log Problem</button>
+      </div>
+      <div class="card">
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>Category</th><th>Date</th><th>Mins</th><th>✓</th><th>Key Insight</th></tr></thead>
+            <tbody id="lc-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- NETWORKING -->
+    <div class="page" id="page-networking">
+      <div class="page-title">🤝 Networking Tracker</div>
+      <div class="page-sub">Connect BEFORE applying. A warm intro doubles your callback rate.</div>
+      <div class="card" style="margin-bottom:16px">
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Company</th><th>Contact</th><th>Role</th><th>Connected</th><th>Message Sent</th><th>Response</th><th>Follow-up</th><th>Notes</th></tr></thead>
+            <tbody id="net-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">📩 LinkedIn Connection Template</div>
+        <div class="network-template">Hi [Name], I'm Chaheth — a final-year CS student at the University of Bedfordshire (based in Sri Lanka). I've built MindSnap (AI second brain, live on Vercel) and SafeText AI (NLP adversarial detection, 86% accuracy on HuggingFace). I'd love to connect and stay in touch with the [Company] talent community. Thank you!</div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <div class="card-title">📧 Email Template — Tier 1 (WSO2 / IFS / Virtusa)</div>
+        <div class="network-template"><strong>Subject:</strong> Software Engineering Intern — Chaheth Senevirathne | FastAPI · React · AI/ML<br><br>
+Dear [Hiring Manager / HR Team],<br><br>
+I am writing to express my strong interest in a Software Engineering internship at [Company]. I am a final-year BSc Computer Science student at the University of Bedfordshire (studying remotely from Sri Lanka), with hands-on experience building and deploying full-stack AI applications.<br><br>
+My key projects include:<br>
+• MindSnap — a live full-stack AI second brain (FastAPI + React + PostgreSQL) with a 3-provider AI fallback chain (Gemini → Claude → Groq)<br>
+• SafeText AI — a dual-model NLP framework (DistilBERT 86.39% accuracy, TinyLlama LoRA) live on HuggingFace Spaces<br>
+• DevLog API — production REST API with 14/14 pytest tests and full CI/CD via GitHub Actions<br><br>
+I completed an IT Support internship at Daraz Sri Lanka (Alibaba Group), resolving 210+ tickets with 95% first-contact resolution rate in an Agile environment.<br><br>
+Live projects: [MindSnap URL] | [SafeText HF URL] | github.com/Chahethsen12<br><br>
+Thank you,<br>Chaheth Senevirathne | +94760778637</div>
+      </div>
+    </div>
+
+    <!-- AI CHAT -->
+    <div class="page" id="page-chat">
+      <div class="page-title">🤖 AI Assistant</div>
+      <div class="page-sub">Multi-provider AI chat — auto-fallback when limits are reached.</div>
+      <div class="chat-layout">
+        <div class="chat-main">
+          <div class="chat-messages" id="chat-messages">
+            <div class="msg msg-ai">
+              <div class="msg-avatar">🤖</div>
+              <div>
+                <div class="msg-bubble">Hey Chaheth! I'm your AI assistant for the internship sprint. I can help with:<br><br>
+                • Interview prep & practice answers<br>
+                • Code review & technical questions<br>
+                • Cover letter & email drafts<br>
+                • Study plans & resource recommendations<br>
+                • LinkedIn post ideas<br><br>
+                Enter your API keys in Settings to activate me. I'll try Gemini → OpenAI → Claude → Grok → GitHub Models in order.</div>
+                <div class="provider-indicator"><div class="provider-dot"></div>System</div>
+              </div>
+            </div>
+          </div>
+          <div class="chat-input-row">
+            <textarea class="chat-input" id="chat-input" placeholder="Ask anything — interview prep, code help, cover letters..." rows="1" onkeydown="chatKeyDown(event)"></textarea>
+            <button class="btn-send" onclick="sendChat()">→</button>
+          </div>
+        </div>
+        <div class="chat-sidebar">
+          <div class="card">
+            <div class="card-title" style="font-size:10px">🔑 API Keys</div>
+            <div id="api-keys-panel"></div>
+          </div>
+          <div class="card">
+            <div class="card-title" style="font-size:10px">⚡ Provider Order</div>
+            <div class="provider-order" id="provider-order"></div>
+          </div>
+          <div class="card">
+            <div class="card-title" style="font-size:10px">💡 Quick Prompts</div>
+            <div style="display:flex;flex-direction:column;gap:6px" id="quick-prompts"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<!-- SETTINGS MODAL -->
+<div class="modal-overlay" id="settings-modal">
+  <div class="modal">
+    <div class="modal-title">⚙️ Settings & API Keys <button class="modal-close" onclick="closeModal('settings-modal')">✕</button></div>
+    <p style="font-size:12px;color:var(--txt3);margin-bottom:20px">API keys are stored locally in your browser and never sent anywhere except the respective API provider.</p>
+    <div id="api-key-fields"></div>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="saveSettings()">Save Settings</button>
+      <button class="btn-sec" onclick="closeModal('settings-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD APP MODAL -->
+<div class="modal-overlay" id="add-app-modal">
+  <div class="modal">
+    <div class="modal-title">📨 Log Application <button class="modal-close" onclick="closeModal('add-app-modal')">✕</button></div>
+    <div class="form-row"><label>Company</label><input id="app-company" placeholder="e.g. IFS"></div>
+    <div class="form-row"><label>Role / Track</label><input id="app-role" placeholder="e.g. Software Engineering Intern"></div>
+    <div class="form-row"><label>Applied Date</label><input type="date" id="app-date"></div>
+    <div class="form-row"><label>Status</label>
+      <select id="app-status">
+        <option>⏳ Not Applied</option>
+        <option>✅ Applied</option>
+        <option>📞 Screening</option>
+        <option>🎤 Interview</option>
+        <option>🎉 Offer</option>
+        <option>❌ Rejected</option>
+      </select>
+    </div>
+    <div class="form-row"><label>Follow-up Date</label><input type="date" id="app-followup"></div>
+    <div class="form-row"><label>Notes</label><textarea id="app-notes" rows="3" placeholder="Tailored CV for React/FastAPI skills..."></textarea></div>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="saveApp()">Save Application</button>
+      <button class="btn-sec" onclick="closeModal('add-app-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD LEETCODE MODAL -->
+<div class="modal-overlay" id="add-lc-modal">
+  <div class="modal">
+    <div class="modal-title">💪 Log LeetCode Problem <button class="modal-close" onclick="closeModal('add-lc-modal')">✕</button></div>
+    <div class="form-row"><label>Problem Name</label><input id="lc-name" placeholder="e.g. Two Sum"></div>
+    <div class="form-row"><label>Difficulty</label>
+      <select id="lc-diff"><option>Easy</option><option>Medium</option><option>Hard</option></select>
+    </div>
+    <div class="form-row"><label>Category</label>
+      <select id="lc-cat">
+        <option>Arrays / HashMap</option><option>Sliding Window</option><option>Two Pointer</option>
+        <option>Linked List</option><option>Stack</option><option>Trees</option><option>Graphs</option>
+        <option>Dynamic Programming</option><option>Binary Search</option><option>DFS / BFS</option>
+        <option>Heap</option><option>Backtracking</option><option>Other</option>
+      </select>
+    </div>
+    <div class="form-row"><label>Time (minutes)</label><input type="number" id="lc-time" placeholder="25"></div>
+    <div class="form-row"><label>Key Insight / Pattern</label><textarea id="lc-insight" rows="2" placeholder="Use HashMap for O(1) lookup..."></textarea></div>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="saveLeetCode()">Save Problem</button>
+      <button class="btn-sec" onclick="closeModal('add-lc-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT STATUS MODAL -->
+<div class="modal-overlay" id="edit-status-modal">
+  <div class="modal" style="width:340px">
+    <div class="modal-title">Update Status <button class="modal-close" onclick="closeModal('edit-status-modal')">✕</button></div>
+    <input type="hidden" id="edit-task-idx">
+    <div class="form-row"><label>Status</label>
+      <select id="edit-status">
+        <option>⏳ Pending</option><option>🔄 In Progress</option><option>✅ Done</option><option>❌ Skipped</option>
+      </select>
+    </div>
+    <div class="form-row"><label>Completed Date</label><input type="date" id="edit-date"></div>
+    <div class="form-row"><label>Notes</label><input id="edit-notes" placeholder="Optional notes..."></div>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="saveStatus()">Update</button>
+      <button class="btn-sec" onclick="closeModal('edit-status-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===================== DATA =====================
+const CREDENTIALS = {user:'chaheth', pass:'SafeText@2026'};
+const SPRINT_START = new Date('2026-03-14');
+const SPRINT_END = new Date('2026-05-09');
+
+const TRACKS_DATA = [
+  {name:'Software Engineering', roles:'Full-Stack · Backend · Frontend · Java', pct:72, when:'Apply NOW', priority:'🔴 URGENT', badge:'urgent'},
+  {name:'Content & Dev Advocacy', roles:'Tech Writer · Dev Advocate · Marketing', pct:70, when:'1–2 weeks', priority:'🟡 SOON', badge:'soon'},
+  {name:'AI / Machine Learning', roles:'AI/ML Eng · NLP Eng · Data Scientist', pct:65, when:'2–3 weeks', priority:'🟡 SOON', badge:'soon'},
+  {name:'QA & Testing', roles:'QA Eng · Tester · Automation Eng', pct:60, when:'2–3 weeks', priority:'🟠 MODERATE', badge:'mod'},
+  {name:'Data & Database', roles:'DBA · Data Eng · Backend API', pct:55, when:'3–4 weeks', priority:'🟠 MODERATE', badge:'mod'},
+  {name:'DevOps & Cloud', roles:'DevOps · CI/CD · Cloud Eng · SRE', pct:50, when:'3–4 weeks', priority:'🟠 MODERATE', badge:'mod'},
+  {name:'Security / AppSec', roles:'AppSec Eng · Cyber Analyst', pct:45, when:'4–5 weeks', priority:'⚪ LATER', badge:'later'},
+];
+
+const PROGRESS_TASKS = [
+  {track:'SWE',week:'Week 1',task:'Apply to Sysco LABS, 99X, Calcey, Zone24x7',status:'⏳ Pending',date:'',notes:''},
+  {track:'SWE',week:'Week 1',task:'Set up LeetCode — first 2 Easy problems done',status:'⏳ Pending',date:'',notes:''},
+  {track:'SWE',week:'Week 1',task:'Polish MindSnap README with demo GIF',status:'⏳ Pending',date:'',notes:''},
+  {track:'SWE',week:'Wk 3–4',task:'Solve 2 LeetCode Mediums/day (Arrays, HashMaps)',status:'⏳ Pending',date:'',notes:''},
+  {track:'SWE',week:'Wk 3–4',task:'Watch Gaurav Sen system design intro',status:'⏳ Pending',date:'',notes:''},
+  {track:'SWE',week:'Wk 5–6',task:'Apply to IFS and WSO2 with tailored CV',status:'⏳ Pending',date:'',notes:''},
+  {track:'SWE',week:'Wk 5–6',task:'Record Loom demo of MindSnap',status:'⏳ Pending',date:'',notes:''},
+  {track:'SWE',week:'Wk 5–6',task:'Do 1 mock interview on Pramp.com',status:'⏳ Pending',date:'',notes:''},
+  {track:'SWE',week:'Wk 7–8',task:'Follow up on all applications',status:'⏳ Pending',date:'',notes:''},
+  {track:'AI / ML',week:'Wk 1–2',task:'Deploy SafeText AI to HuggingFace Spaces',status:'⏳ Pending',date:'',notes:''},
+  {track:'AI / ML',week:'Wk 1–2',task:'Push model card to HuggingFace Hub',status:'⏳ Pending',date:'',notes:''},
+  {track:'AI / ML',week:'Wk 3–4',task:'Complete Kaggle Titanic competition',status:'⏳ Pending',date:'',notes:''},
+  {track:'AI / ML',week:'Wk 3–4',task:'Start Andrew Ng ML Specialization (audit free)',status:'⏳ Pending',date:'',notes:''},
+  {track:'AI / ML',week:'Wk 5–6',task:'Build Streamlit UI for SafeText AI',status:'⏳ Pending',date:'',notes:''},
+  {track:'AI / ML',week:'Wk 5–6',task:'Write Dev.to post about TinyLlama fine-tuning',status:'⏳ Pending',date:'',notes:''},
+  {track:'DevOps',week:'Wk 1–2',task:'Create AWS Free Tier account',status:'⏳ Pending',date:'',notes:''},
+  {track:'DevOps',week:'Wk 1–2',task:'Deploy MindSnap backend to AWS EC2',status:'⏳ Pending',date:'',notes:''},
+  {track:'DevOps',week:'Wk 3–4',task:'Complete AWS Cloud Practitioner Essentials (free)',status:'⏳ Pending',date:'',notes:''},
+  {track:'DevOps',week:'Wk 5–6',task:'Set up Minikube and deploy Docker container to k8s',status:'⏳ Pending',date:'',notes:''},
+  {track:'QA & Testing',week:'Wk 1–2',task:'Add Postman collection to DevLog API repo',status:'⏳ Pending',date:'',notes:''},
+  {track:'QA & Testing',week:'Wk 1–2',task:'Write 3 sample bug reports for MindSnap',status:'⏳ Pending',date:'',notes:''},
+  {track:'QA & Testing',week:'Wk 2–3',task:'Install Playwright and write 3 MindSnap UI tests',status:'⏳ Pending',date:'',notes:''},
+  {track:'QA & Testing',week:'Wk 4–5',task:'Create free JIRA project with 10 sample bugs',status:'⏳ Pending',date:'',notes:''},
+  {track:'Data/DB',week:'Wk 1–2',task:'Complete SQLZoo (all exercises)',status:'⏳ Pending',date:'',notes:''},
+  {track:'Data/DB',week:'Wk 1–2',task:'Draw MindSnap ER diagram (dbdiagram.io)',status:'⏳ Pending',date:'',notes:''},
+  {track:'Data/DB',week:'Wk 3–4',task:'Build ETL: scrape → Pandas → PostgreSQL',status:'⏳ Pending',date:'',notes:''},
+  {track:'Data/DB',week:'Wk 3–4',task:'Add /stats endpoint to MindSnap',status:'⏳ Pending',date:'',notes:''},
+  {track:'Security',week:'Wk 1–2',task:'Rewrite MindSnap README with security section',status:'⏳ Pending',date:'',notes:''},
+  {track:'Security',week:'Wk 1–2',task:'Study OWASP Top 10 and map to your projects',status:'⏳ Pending',date:'',notes:''},
+  {track:'Security',week:'Wk 3–4',task:'Complete TryHackMe Pre-Security path (free)',status:'⏳ Pending',date:'',notes:''},
+  {track:'Security',week:'Wk 3–4',task:'Install Burp Suite Community Edition',status:'⏳ Pending',date:'',notes:''},
+  {track:'Content',week:'Week 1',task:'Write and publish Dev.to post about MindSnap',status:'⏳ Pending',date:'',notes:''},
+  {track:'Content',week:'Week 1',task:'Share post on LinkedIn tagging relevant companies',status:'⏳ Pending',date:'',notes:''},
+  {track:'Content',week:'Wk 2–3',task:'Record 2–3 min Loom demo of MindSnap',status:'⏳ Pending',date:'',notes:''},
+  {track:'Content',week:'Wk 2–3',task:'Write 2nd post: Fine-tuning TinyLlama with LoRA',status:'⏳ Pending',date:'',notes:''},
+  {track:'Content',week:'Wk 2–3',task:'Create GitHub profile README with badges',status:'⏳ Pending',date:'',notes:''},
+];
+
+const ROADMAP_DATA = [
+  {track:'SWE',phase:'Phase 1\nWeek 1–2',pill:'tp-swe',actions:'• Apply to Sysco LABS, 99X, Calcey, Zone24x7\n• Set up LeetCode — 2 Easy problems/day\n• Polish MindSnap README with demo GIF\n• Add DevLog API Swagger link to CV',gaps:'LeetCode DSA practice, Portfolio presentation',resources:'LeetCode | syscolabs.com/careers | calcey.com',milestone:'CV sent to 5+ companies. LeetCode streak started'},
+  {track:'SWE',phase:'Phase 2\nWk 3–4',pill:'tp-swe',actions:'• Solve 2 LeetCode Mediums/day (Arrays, HashMaps)\n• Watch Gaurav Sen system design intro\n• Add TypeScript to a MindSnap component\n• Write Jest unit tests for frontend',gaps:'System design basics, TypeScript, Testing coverage',resources:'Gaurav Sen YouTube | NeetCode.io | TypeScript docs',milestone:'Can explain MVC, REST, basic system design'},
+  {track:'SWE',phase:'Phase 3\nWk 5–6',pill:'tp-swe',actions:'• Apply to IFS and WSO2 with tailored CV\n• Add 2-min Loom demo of MindSnap to GitHub\n• Practice 5 STAR behavioural questions\n• Do 1 mock interview on Pramp.com (free)',gaps:'Interview readiness, Top-tier applications',resources:'ifs.com/careers | wso2.com/careers | Pramp.com',milestone:'Applied to all 7 target companies. Mock done'},
+  {track:'SWE',phase:'Phase 4\nWk 7–8',pill:'tp-swe',actions:'• Revise Trees, DP, Graphs on LeetCode\n• Prepare 3 project deep-dives\n• Follow up on all applications\n• Practice whiteboard coding on paper',gaps:'Advanced DSA, Project storytelling',resources:'NeetCode Blind 75 | STAR method guide',milestone:'At least 2 interview calls received'},
+  {track:'AI / ML',phase:'Phase 1\nWk 1–2',pill:'tp-ai',actions:'• Deploy SafeText AI to HuggingFace Spaces (free)\n• Write detailed README with metrics (86.39%, F1 0.84)\n• Push model card to HuggingFace Hub\n• Add HuggingFace profile link to CV',gaps:'Public model deployment, HuggingFace presence',resources:'huggingface.co/spaces | gradio.app',milestone:'SafeText AI live on HuggingFace with model card'},
+  {track:'AI / ML',phase:'Phase 2\nWk 3–4',pill:'tp-ai',actions:'• Complete Kaggle Titanic competition\n• Study Andrew Ng ML Specialization Wk 1–4 (audit free)\n• Revise linear algebra: vectors, matrices, dot product\n• Learn scikit-learn: pipelines, train/test, metrics',gaps:'Kaggle profile, Scikit-learn, Linear algebra',resources:'kaggle.com | Coursera ML Spec | 3Blue1Brown',milestone:'Kaggle notebook public. Can explain F1/precision/recall'},
+  {track:'AI / ML',phase:'Phase 3\nWk 5–6',pill:'tp-ai',actions:'• Build Streamlit UI for SafeText AI\n• Apply to AI/ML intern roles\n• Write Dev.to post: How I fine-tuned TinyLlama with LoRA\n• Study tokenization, embeddings, attention basics',gaps:'Live demo UI, Technical writing, NLP theory',resources:'streamlit.io | Dev.to | Attention is All You Need',milestone:'Live demo URL in CV. First ML applications sent'},
+  {track:'DevOps',phase:'Phase 1\nWk 1–2',pill:'tp-devops',actions:'• Document DevLog CI/CD pipeline in README\n• Create AWS Free Tier account\n• Deploy MindSnap backend to AWS EC2\n• Add architecture diagram to GitHub',gaps:'AWS hands-on, Portfolio visibility',resources:'AWS Free Tier | AWS EC2 tutorial | draw.io',milestone:'MindSnap running on EC2. Architecture diagram live'},
+  {track:'DevOps',phase:'Phase 2\nWk 3–4',pill:'tp-devops',actions:'• Complete AWS Cloud Practitioner Essentials (free)\n• Practice Linux: permissions, cron, systemd\n• Set up S3 bucket for MindSnap files\n• Learn VPC, subnets, security groups',gaps:'AWS certification, Linux intermediate, Networking',resources:'AWS Skill Builder | linuxjourney.com | AWS VPC docs',milestone:'Comfortable with AWS CLI. Can explain VPC and S3'},
+  {track:'QA & Testing',phase:'Phase 1\nWk 1–2',pill:'tp-qa',actions:'• Add Postman collection JSON to DevLog API repo\n• Write README "Testing Strategy" section\n• Document 3 sample bug reports for MindSnap\n• Export and share Postman collection publicly',gaps:'Postman portfolio, Bug report samples',resources:'postman.com | DevLog API repo',milestone:'DevLog has Postman + pytest shown in README'},
+  {track:'QA & Testing',phase:'Phase 2\nWk 2–3',pill:'tp-qa',actions:'• Install Playwright, write 3 MindSnap UI tests\n• Run Playwright tests in GitHub Actions CI\n• Learn: equivalence partitioning, boundary values\n• Study: regression, smoke, and sanity testing',gaps:'UI test automation, Test design theory, CI integration',resources:'playwright.dev | GitHub Actions Playwright guide',milestone:'MindSnap has Playwright tests running in CI'},
+  {track:'Security',phase:'Phase 1\nWk 1–2',pill:'tp-sec',actions:'• Rewrite MindSnap README security section\n• Write Dev.to post: Security features in MindSnap\n• Frame SafeText AI as adversarial security research\n• Study OWASP Top 10',gaps:'Security narrative, OWASP knowledge',resources:'owasp.org/Top10 | Dev.to | portswigger.net',milestone:'CV reframed with security lens. OWASP Top 10 memorized'},
+  {track:'Content',phase:'Phase 1\nWeek 1',pill:'tp-content',actions:'• Write & publish on Dev.to: "How I built MindSnap"\n• Add post URL to CV under Writing section\n• Share post on LinkedIn tagging Anthropic, Google, Groq\n• Post LinkedIn thread showing MindSnap architecture',gaps:'Published technical writing, LinkedIn presence',resources:'dev.to | hashnode.com | linkedin.com',milestone:'First tech post published. LinkedIn activity visible'},
+];
+
+const APPLICATIONS_DATA = [
+  {company:'Daraz',role:'Software Eng Intern',date:'',status:'⏳ Not Applied',interview:'',followup:'',notes:'Leverage prior intern experience'},
+  {company:'IFS',role:'Software Eng Intern',date:'',status:'⏳ Not Applied',interview:'',followup:'',notes:'Strong SWE + AI portfolio'},
+  {company:'IFS',role:'DevOps Intern',date:'',status:'⏳ Not Applied',interview:'',followup:'',notes:'After AWS hands-on complete'},
+  {company:'Sysco LABS',role:'Software Eng Intern',date:'',status:'⏳ Not Applied',interview:'',followup:'',notes:'Full-stack + AI experience match'},
+  {company:'Sysco LABS',role:'AI/ML Intern',date:'',status:'⏳ Not Applied',interview:'',followup:'',notes:'SafeText AI is key project'},
+  {company:'WSO2',role:'Software Eng Intern',date:'',status:'⏳ Not Applied',interview:'',followup:'',notes:'Strong REST API + Docker background'},
+  {company:'WSO2',role:'Security Intern',date:'',status:'⏳ Not Applied',interview:'',followup:'',notes:'SafeText AI + AppSec angle'},
+  {company:'99X Technology',role:'Software Eng Intern',date:'',status:'⏳ Not Applied',interview:'',followup:'',notes:'Full-stack projects fit well'},
+  {company:'99X Technology',role:'QA Intern',date:'',status:'⏳ Not Applied',interview:'',followup:'',notes:'After Playwright + pytest ready'},
+  {company:'Calcey Tech',role:'Software Eng Intern',date:'',status:'⏳ Not Applied',interview:'',followup:'',notes:'Good fit for React + FastAPI'},
+  {company:'Zone24x7',role:'Software Eng Intern',date:'',status:'⏳ Not Applied',interview:'',followup:'',notes:'Apply Week 1–2'},
+  {company:'Zone24x7',role:'QA Intern',date:'',status:'⏳ Not Applied',interview:'',followup:'',notes:'After JIRA + Playwright complete'},
+];
+
+const SPRINT_WEEKS = [
+  {week:'Week 1',start:'14 Mar',end:'20 Mar',swe:'Apply NOW (Sysco, 99X, Calcey, Zone24x7)',ai:'Deploy SafeText AI → HuggingFace Spaces',days:0,status:'🔄 In Progress'},
+  {week:'Week 2',start:'21 Mar',end:'27 Mar',swe:'LeetCode Mediums: Arrays, HashMaps',ai:'Kaggle Titanic + Andrew Ng Wk 1–2',days:7},
+  {week:'Week 3',start:'28 Mar',end:'03 Apr',swe:'System Design: Gaurav Sen + AWS',ai:'HuggingFace NLP Course (Ch1-4)',days:14},
+  {week:'Week 4',start:'04 Apr',end:'10 Apr',swe:'Interview STAR stories + Pramp mock',ai:'ETL project + Streamlit SafeText UI',days:21},
+  {week:'Week 5',start:'11 Apr',end:'17 Apr',swe:'TypeScript + Jest + Playwright tests',ai:'Andrew Ng Wk3-4 + Resume Scorer AI',days:28},
+  {week:'Week 6',start:'18 Apr',end:'24 Apr',swe:'Apply IFS & WSO2 (tailored CVs)',ai:'Write Dev.to LoRA fine-tuning article',days:35},
+  {week:'Week 7',start:'25 Apr',end:'01 May',swe:'LeetCode Hard + 3 project deep-dives',ai:'Fake News Detector project + deploy',days:42},
+  {week:'Week 8',start:'02 May',end:'08 May',swe:'Follow up ALL applications + Pramp #2',ai:'Final portfolio polish + LinkedIn push',days:49},
+];
+
+const MILESTONES = [
+  {text:'First 5 applications sent',date:'17 Mar 2026',days:3},
+  {text:'SafeText AI live on HuggingFace',date:'21 Mar 2026',days:7},
+  {text:'LeetCode – 20 problems solved',date:'28 Mar 2026',days:14},
+  {text:'Mock interview on Pramp done',date:'11 Apr 2026',days:28},
+  {text:'2 Dev.to articles published',date:'11 Apr 2026',days:28},
+  {text:'Apply to IFS & WSO2',date:'18 Apr 2026',days:35},
+  {text:'First interview call received',date:'18 Apr 2026',days:35},
+  {text:'All 8 target companies applied',date:'25 Apr 2026',days:42},
+];
+
+const COMPANIES_DATA = [
+  {n:1,name:'WSO2',city:'Colombo',tier:'🥇 Tier 1',tracks:'SWE · DevOps · Security · Data',tech:'Java, Ballerina, React, Docker, k8s',link:'wso2.com/careers',priority:'🔴 MUST APPLY'},
+  {n:2,name:'IFS',city:'Colombo',tier:'🥇 Tier 1',tracks:'SWE · AI/ML · DevOps · Data',tech:'Java, .NET, Python, React, Azure',link:'ifs.com/careers',priority:'🔴 MUST APPLY'},
+  {n:3,name:'Sysco LABS',city:'Colombo',tier:'🥇 Tier 1',tracks:'SWE · AI/ML · Data · QA',tech:'Python, React, AWS, Kubernetes, ML',link:'syscolabs.com/careers',priority:'🔴 MUST APPLY'},
+  {n:4,name:'Virtusa',city:'Colombo',tier:'🥇 Tier 1',tracks:'SWE · QA · DevOps · Data',tech:'Java, .NET, React, AWS, Azure',link:'virtusa.com/careers',priority:'🔴 MUST APPLY'},
+  {n:5,name:'99X Technology',city:'Colombo',tier:'🥇 Tier 1',tracks:'SWE · QA · DevOps · Content',tech:'React, Node.js, .NET, Azure, Playwright',link:'99x.io/careers',priority:'🔴 MUST APPLY'},
+  {n:6,name:'Millennium IT ESP (LSEG)',city:'Colombo',tier:'🥇 Tier 1',tracks:'SWE · DevOps · Data · Security',tech:'Java, Python, AWS, Kafka',link:'lseg.com/careers',priority:'🔴 MUST APPLY'},
+  {n:7,name:'Cambio Software',city:'Colombo',tier:'🥇 Tier 1',tracks:'SWE · QA · DevOps',tech:'Java, React, .NET, healthcare',link:'cambiohealth.com/careers',priority:'🟡 Apply Week 2'},
+  {n:8,name:'hSenid Mobile',city:'Colombo',tier:'🥇 Tier 1',tracks:'SWE · AI/ML · Data',tech:'Java, Python, ML, telecom APIs',link:'hsenidmobile.com/careers',priority:'🟡 Apply Week 2'},
+  {n:9,name:'Calcey Technologies',city:'Colombo',tier:'🥈 Tier 2',tracks:'SWE · QA · Content',tech:'React, Node.js, Python, AWS, Agile',link:'calcey.com/careers',priority:'🔴 MUST APPLY'},
+  {n:10,name:'Zone24x7',city:'Colombo',tier:'🥈 Tier 2',tracks:'SWE · QA · DevOps · AI/ML',tech:'Python, Java, React, AWS, ML, IoT',link:'zone24x7.com/careers',priority:'🔴 MUST APPLY'},
+  {n:11,name:'CodeGen International',city:'Colombo',tier:'🥈 Tier 2',tracks:'SWE · QA · Data',tech:'Java, React, PostgreSQL, travel tech',link:'codegen.net/careers',priority:'🟡 Apply Week 2'},
+  {n:12,name:'Microimage',city:'Colombo',tier:'🥈 Tier 2',tracks:'SWE · QA · Content',tech:'Java, React, mobile apps, digital media',link:'microimage.com/careers',priority:'🟡 Apply Week 2'},
+  {n:13,name:'Axiata Digital Labs',city:'Colombo',tier:'🥈 Tier 2',tracks:'SWE · AI/ML · Data · DevOps',tech:'Python, Java, AWS, Spark, ML',link:'axiatadigitallabs.com/careers',priority:'🟡 Apply Week 2'},
+  {n:14,name:'Rootcode Labs',city:'Colombo',tier:'🥈 Tier 2',tracks:'SWE · AI/ML · DevOps',tech:'Python, React, FastAPI, Docker, LLMs',link:'rootcodelabs.com/careers',priority:'🔴 MUST APPLY'},
+  {n:15,name:'Pearson Lanka',city:'Colombo',tier:'🥈 Tier 2',tracks:'SWE · Data · QA',tech:'Java, Python, AWS, EdTech',link:'pearson.com/careers',priority:'🟡 Apply Week 2'},
+  {n:16,name:'Surge Global',city:'Colombo',tier:'🥈 Tier 2',tracks:'SWE · AI/ML · DevOps',tech:'Python, React, AWS, AI/ML',link:'surge.global/careers',priority:'🟡 Apply Week 2'},
+  {n:17,name:'Treinetic',city:'Colombo',tier:'🥈 Tier 2',tracks:'SWE · AI/ML · QA',tech:'Python, React, ML, computer vision',link:'treinetic.com/careers',priority:'🟡 Apply Week 2'},
+  {n:18,name:'Exilesoft',city:'Colombo',tier:'🥈 Tier 2',tracks:'SWE · QA · DevOps',tech:'Java, React, Python, Agile',link:'exilesoft.com/careers',priority:'🟡 Apply Week 2'},
+  {n:19,name:'Innodata Lanka',city:'Colombo',tier:'🥈 Tier 2',tracks:'AI/ML · Data · Content',tech:'Python, NLP, data annotation',link:'innodata.com/careers',priority:'🟡 Apply Week 2'},
+  {n:20,name:'Orel IT',city:'Colombo',tier:'🥉 Tier 3',tracks:'SWE · QA · Content',tech:'React, Node.js, mobile apps',link:'orelit.com/careers',priority:'🟡 Apply Week 2'},
+  {n:21,name:'IronOne Technologies',city:'Colombo',tier:'🥉 Tier 3',tracks:'SWE · Data · QA',tech:'Java, React, financial software',link:'ironone.lk/careers',priority:'🟡 Apply Week 2'},
+  {n:22,name:'Creative Software',city:'Colombo',tier:'🥉 Tier 3',tracks:'SWE · QA',tech:'Java, React, .NET, HR software',link:'creativesoftware.com/careers',priority:'🟡 Apply Week 2'},
+  {n:23,name:'Wiley Global Technology',city:'Colombo',tier:'🥉 Tier 3',tracks:'SWE · Data · QA',tech:'Java, Python, AWS, EdTech',link:'wiley.com/careers',priority:'🟡 Apply Week 2'},
+  {n:24,name:'PickMe',city:'Colombo',tier:'💡 Startup',tracks:'SWE · AI/ML · Data · DevOps',tech:'Python, React, AWS, ML',link:'pickme.lk/careers',priority:'🔴 MUST APPLY'},
+  {n:25,name:'Daraz (Alibaba Group)',city:'Colombo',tier:'💡 Startup',tracks:'SWE · AI/ML · Data',tech:'Java, Python, React, Alibaba Cloud',link:'careers.daraz.lk',priority:'🔴 MUST APPLY'},
+  {n:26,name:'Moracle',city:'Colombo',tier:'💡 Startup',tracks:'AI/ML · SWE',tech:'Python, LLMs, NLP, AI products',link:'moracle.io',priority:'🔴 MUST APPLY'},
+  {n:27,name:'Gapstars',city:'Colombo',tier:'💡 Startup',tracks:'SWE · QA · DevOps',tech:'React, Node.js, Python, Agile',link:'gapstars.lk/careers',priority:'🟡 Apply Week 2'},
+  {n:28,name:'Spemai',city:'Colombo',tier:'💡 Startup',tracks:'AI/ML · SWE',tech:'Python, NLP, Sinhala language AI',link:'spemai.com',priority:'🟡 Apply Week 2'},
+  {n:29,name:'Dialog Axiata',city:'Colombo',tier:'📡 Telecom',tracks:'SWE · AI/ML · Data · DevOps',tech:'Python, Java, AWS, ML, big data',link:'dialog.lk/careers',priority:'🔴 MUST APPLY'},
+  {n:30,name:'SLT-Mobitel',city:'Colombo',tier:'📡 Telecom',tracks:'SWE · DevOps · Data · Security',tech:'Java, Python, network, cloud',link:'slt.lk/careers',priority:'🟡 Apply Week 2'},
+  {n:31,name:'Commercial Bank',city:'Colombo',tier:'🏦 Bank',tracks:'SWE · Data · Security',tech:'Java, Oracle, banking systems',link:'combank.net/careers',priority:'🟡 Apply Week 2'},
+  {n:32,name:'HNB',city:'Colombo',tier:'🏦 Bank',tracks:'SWE · Data · Security',tech:'Java, Python, digital banking',link:'hnb.net/careers',priority:'🟡 Apply Week 2'},
+  {n:33,name:'LankaPay',city:'Colombo',tier:'🏦 Bank',tracks:'SWE · Security · Data',tech:'Java, payment systems, fintech',link:'lankaPay.lk/careers',priority:'🟡 Apply Week 3'},
+  {n:34,name:'MAS Holdings (tech)',city:'Colombo',tier:'🏢 Enterprise',tracks:'SWE · Data · DevOps',tech:'SAP, Java, data analytics',link:'masholdings.com/careers',priority:'🟡 Apply Week 2'},
+  {n:35,name:'John Keells Holdings',city:'Colombo',tier:'🏢 Enterprise',tracks:'SWE · Data · AI/ML',tech:'Java, Python, ML, retail tech',link:'keells.com/careers',priority:'🟡 Apply Week 2'},
+];
+
+const NETWORKING_DATA = [
+  {company:'Sysco LABS',contact:'HR / Recruiter',role:'HR',url:'Search: Sysco LABS HR Sri Lanka',connected:'',sent:'⬜ No',response:'⬜ Pending',notes:''},
+  {company:'99X Technology',contact:'Engineering Manager',role:'Tech',url:'Search: 99X Technology recruiter',connected:'',sent:'⬜ No',response:'⬜ Pending',notes:''},
+  {company:'Calcey Tech',contact:'HR Manager',role:'HR',url:'Search: Calcey Technologies HR',connected:'',sent:'⬜ No',response:'⬜ Pending',notes:''},
+  {company:'Zone24x7',contact:'Technical Recruiter',role:'HR',url:'Search: Zone24x7 HR Colombo',connected:'',sent:'⬜ No',response:'⬜ Pending',notes:''},
+  {company:'IFS',contact:'Talent Acquisition',role:'HR',url:'careers.ifs.com + LinkedIn',connected:'',sent:'⬜ No',response:'⬜ Pending',notes:'Apply Wk 5-6'},
+  {company:'WSO2',contact:'HR / Tech Recruiter',role:'HR',url:'Search: WSO2 recruiter Colombo',connected:'',sent:'⬜ No',response:'⬜ Pending',notes:'Apply Wk 5-6'},
+  {company:'Daraz',contact:'Prior Manager/Senior Eng',role:'Tech',url:'DM directly – you know people here',connected:'',sent:'⬜ No',response:'⬜ Pending',notes:'Strong advantage'},
+  {company:'PickMe',contact:'Engineering Lead',role:'Tech',url:'Search: PickMe tech team LinkedIn',connected:'',sent:'⬜ No',response:'⬜ Pending',notes:''},
+  {company:'Rootcode Labs',contact:'CTO / Lead Engineer',role:'Tech',url:'rootcodelabs.com/careers + LinkedIn',connected:'',sent:'⬜ No',response:'⬜ Pending',notes:'AI/ML focus'},
+  {company:'Moracle',contact:'Founder / AI Lead',role:'Tech',url:'moracle.io – small team, DM founder',connected:'',sent:'⬜ No',response:'⬜ Pending',notes:'SafeText AI match'},
+  {company:'Virtusa',contact:'Campus Recruiter',role:'HR',url:'virtusa.com/careers',connected:'',sent:'⬜ No',response:'⬜ Pending',notes:''},
+];
+
+const LEETCODE_PROBLEMS = [
+  {n:1,name:'Two Sum',diff:'Easy',cat:'Arrays / HashMap',date:'',mins:'',solved:false,insight:''},
+  {n:2,name:'Valid Parentheses',diff:'Easy',cat:'Stack',date:'',mins:'',solved:false,insight:''},
+  {n:3,name:'Best Time to Buy and Sell Stock',diff:'Easy',cat:'Arrays / Sliding Win',date:'',mins:'',solved:false,insight:''},
+  {n:4,name:'Contains Duplicate',diff:'Easy',cat:'HashMap / Set',date:'',mins:'',solved:false,insight:''},
+  {n:5,name:'Maximum Subarray',diff:'Easy',cat:'Dynamic Programming',date:'',mins:'',solved:false,insight:''},
+  {n:6,name:'Climbing Stairs',diff:'Easy',cat:'Dynamic Programming',date:'',mins:'',solved:false,insight:''},
+  {n:7,name:'Reverse Linked List',diff:'Easy',cat:'Linked List',date:'',mins:'',solved:false,insight:''},
+  {n:8,name:'Merge Two Sorted Lists',diff:'Easy',cat:'Linked List',date:'',mins:'',solved:false,insight:''},
+  {n:9,name:'Binary Search',diff:'Easy',cat:'Binary Search',date:'',mins:'',solved:false,insight:''},
+  {n:10,name:'Flood Fill',diff:'Easy',cat:'DFS / BFS',date:'',mins:'',solved:false,insight:''},
+  {n:11,name:'3Sum',diff:'Medium',cat:'Arrays / Two Pointer',date:'',mins:'',solved:false,insight:''},
+  {n:12,name:'Product of Array Except Self',diff:'Medium',cat:'Arrays',date:'',mins:'',solved:false,insight:''},
+  {n:13,name:'Group Anagrams',diff:'Medium',cat:'HashMap',date:'',mins:'',solved:false,insight:''},
+  {n:14,name:'Longest Substring Without Repeat',diff:'Medium',cat:'Sliding Window',date:'',mins:'',solved:false,insight:''},
+  {n:15,name:'Coin Change',diff:'Medium',cat:'Dynamic Programming',date:'',mins:'',solved:false,insight:''},
+  {n:16,name:'Number of Islands',diff:'Medium',cat:'DFS / BFS',date:'',mins:'',solved:false,insight:''},
+  {n:17,name:'Validate Binary Search Tree',diff:'Medium',cat:'Trees',date:'',mins:'',solved:false,insight:''},
+  {n:18,name:'Kth Largest Element in Array',diff:'Medium',cat:'Heap / Quickselect',date:'',mins:'',solved:false,insight:''},
+  {n:19,name:'LRU Cache',diff:'Medium',cat:'HashMap + LinkedList',date:'',mins:'',solved:false,insight:''},
+  {n:20,name:'Word Break',diff:'Medium',cat:'Dynamic Programming',date:'',mins:'',solved:false,insight:''},
+];
+
+const HABIT_COLS = ['LeetCode','Theory','Apply/Follow','Project','LinkedIn','Tracker'];
+
+// ===================== STATE =====================
+let state = {
+  progress: null,
+  applications: null,
+  leetcode: null,
+  habits: null,
+  milestones: null,
+  companies: null,
+  networking: null,
+  apiKeys: {gemini:'',openai:'',claude:'',grok:'',github:''},
+};
+
+function loadState(){
+  const s = localStorage.getItem('internos-state');
+  if(s) try { state = {...state,...JSON.parse(s)}; } catch(e){}
+  if(!state.progress) state.progress = JSON.parse(JSON.stringify(PROGRESS_TASKS));
+  if(!state.applications) state.applications = JSON.parse(JSON.stringify(APPLICATIONS_DATA));
+  if(!state.leetcode) state.leetcode = JSON.parse(JSON.stringify(LEETCODE_PROBLEMS));
+  if(!state.habits) state.habits = initHabits();
+  if(!state.milestones) state.milestones = MILESTONES.map(()=>false);
+  if(!state.companies) state.companies = COMPANIES_DATA.map(c=>({...c,appStatus:'⏳ Not Applied'}));
+  if(!state.networking) state.networking = JSON.parse(JSON.stringify(NETWORKING_DATA));
+  if(!state.apiKeys) state.apiKeys = {gemini:'',openai:'',claude:'',grok:'',github:''};
+}
+
+function saveState(){
+  localStorage.setItem('internos-state',JSON.stringify(state));
+}
+
+function initHabits(){
+  const h=[];
+  for(let i=0;i<56;i++){
+    const d=new Date(SPRINT_START);
+    d.setDate(d.getDate()+i);
+    const wk=Math.floor(i/7)+1;
+    const label=d.toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'short'});
+    h.push({date:label,week:wk,checks:new Array(6).fill(false)});
+  }
+  return h;
+}
+
+// ===================== AUTH =====================
+function doLogin(){
+  const u=document.getElementById('l-user').value.trim();
+  const p=document.getElementById('l-pass').value;
+  if(u===CREDENTIALS.user && p===CREDENTIALS.pass){
+    document.getElementById('login-screen').style.display='none';
+    document.getElementById('app').style.display='block';
+    initApp();
+  } else {
+    document.getElementById('login-err').style.display='block';
+  }
+}
+document.getElementById('l-pass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+document.getElementById('l-user').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+
+// ===================== APP INIT =====================
+function initApp(){
+  loadState();
+  updateDayCount();
+  renderDashboard();
+  renderProgress();
+  renderRoadmap();
+  renderApplications();
+  renderCompanies();
+  renderSprint();
+  renderHabits();
+  renderLeetCode();
+  renderNetworking();
+  initChat();
+  setInterval(updateDayCount, 60000);
+}
+
+function updateDayCount(){
+  const now=new Date();
+  const diff=Math.floor((now-SPRINT_START)/(1000*60*60*24))+1;
+  const day=Math.max(1,Math.min(56,diff));
+  document.getElementById('day-count').textContent=day;
+  const daysLeft=Math.max(0,Math.ceil((SPRINT_END-now)/(1000*60*60*24)));
+  document.getElementById('stat-days').textContent=daysLeft;
+  document.getElementById('days-remaining').textContent=daysLeft;
+}
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+// ===================== DASHBOARD =====================
+function renderDashboard(){
+  // Track readiness
+  const el=document.getElementById('track-readiness');
+  el.innerHTML=TRACKS_DATA.map(t=>`
+    <div class="track-row">
+      <div class="track-header">
+        <div class="track-name">${t.name}</div>
+        <div class="track-meta">
+          <span class="track-badge badge-${t.badge}">${t.priority}</span>
+          <span class="track-pct">${Math.round(t.pct*100)}%</span>
+        </div>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:${t.pct*100}%"></div></div>
+      <div style="font-size:10px;color:var(--txt3);margin-top:3px">${t.roles}</div>
+    </div>
+  `).join('');
+
+  updateMainStats();
+}
+
+function updateMainStats(){
+  const done=state.progress.filter(t=>t.status==='✅ Done').length;
+  const applied=state.applications.filter(a=>a.status.includes('Applied')||a.status.includes('Screening')||a.status.includes('Interview')||a.status.includes('Offer')).length;
+  const leet=state.leetcode.filter(l=>l.solved).length;
+  document.getElementById('stat-done').textContent=done;
+  document.getElementById('stat-applied').textContent=applied;
+  document.getElementById('stat-leet').textContent=leet;
+
+  const total=state.progress.length;
+  const pct=Math.round(done/total*100);
+  const inprog=state.progress.filter(t=>t.status==='🔄 In Progress').length;
+  const pending=state.progress.filter(t=>t.status==='⏳ Pending').length;
+
+  const sumEl=document.getElementById('progress-summary-dash');
+  if(sumEl) sumEl.innerHTML=`
+    <div class="ps-box"><div class="ps-num" style="color:var(--green)">${done}</div><div class="ps-label">Done</div></div>
+    <div class="ps-box"><div class="ps-num" style="color:var(--amber)">${inprog}</div><div class="ps-label">In Progress</div></div>
+    <div class="ps-box"><div class="ps-num" style="color:var(--txt3)">${pending}</div><div class="ps-label">Pending</div></div>
+    <div class="ps-box"><div class="ps-num" style="color:var(--cyan)">${pct}%</div><div class="ps-label">Complete</div></div>
+  `;
+  const bar=document.getElementById('main-progress-bar');
+  if(bar) bar.style.width=pct+'%';
+  const lbl=document.getElementById('progress-pct-label');
+  if(lbl) lbl.textContent=pct+'% Complete ('+done+'/'+total+' tasks)';
+}
+
+// ===================== PROGRESS =====================
+function renderProgress(filter='all'){
+  const total=state.progress.length;
+  const done=state.progress.filter(t=>t.status==='✅ Done').length;
+  const inprog=state.progress.filter(t=>t.status==='🔄 In Progress').length;
+  const pending=state.progress.filter(t=>t.status==='⏳ Pending').length;
+  const pct=Math.round(done/total*100);
+
+  const sumEl=document.getElementById('progress-summary');
+  sumEl.innerHTML=`
+    <div class="ps-box"><div class="ps-num" style="color:var(--green)">${done}</div><div class="ps-label">✅ Done</div><div class="progress-bar-wrap" style="margin-top:6px"><div class="progress-bar" style="width:${Math.round(done/total*100)}%"></div></div></div>
+    <div class="ps-box"><div class="ps-num" style="color:var(--amber)">${inprog}</div><div class="ps-label">🔄 In Progress</div></div>
+    <div class="ps-box"><div class="ps-num" style="color:var(--txt3)">${pending}</div><div class="ps-label">⏳ Pending</div></div>
+    <div class="ps-box"><div class="ps-num" style="color:var(--cyan)">${pct}%</div><div class="ps-label">% Complete</div></div>
+  `;
+
+  const tasks=filter==='all'?state.progress:state.progress.filter(t=>t.track===filter);
+  const tbody=document.getElementById('progress-tbody');
+  tbody.innerHTML=tasks.map((t,i)=>{
+    const idx=state.progress.indexOf(t);
+    const sc=t.status.includes('Done')?'s-done':t.status.includes('Progress')?'s-progress':t.status.includes('Skipped')?'s-skipped':'s-pending';
+    return `<tr>
+      <td><span class="tag">${t.track}</span></td>
+      <td style="white-space:nowrap;color:var(--txt3)">${t.week}</td>
+      <td style="color:var(--txt)">${t.task}</td>
+      <td><span class="status-badge ${sc}">${t.status}</span></td>
+      <td style="color:var(--txt3)">${t.date||'—'}</td>
+      <td style="color:var(--txt3);font-size:11px">${t.notes||'—'}</td>
+      <td><button class="edit-btn" onclick="openEditStatus(${idx})">Edit</button></td>
+    </tr>`;
+  }).join('');
+}
+
+let progressFilter='all';
+function filterProgress(f,btn){
+  progressFilter=f;
+  document.querySelectorAll('#page-progress .filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProgress(f);
+}
+
+function openEditStatus(idx){
+  document.getElementById('edit-task-idx').value=idx;
+  document.getElementById('edit-status').value=state.progress[idx].status;
+  document.getElementById('edit-date').value=state.progress[idx].date||'';
+  document.getElementById('edit-notes').value=state.progress[idx].notes||'';
+  openModal('edit-status-modal');
+}
+
+function saveStatus(){
+  const idx=parseInt(document.getElementById('edit-task-idx').value);
+  state.progress[idx].status=document.getElementById('edit-status').value;
+  state.progress[idx].date=document.getElementById('edit-date').value;
+  state.progress[idx].notes=document.getElementById('edit-notes').value;
+  saveState();
+  closeModal('edit-status-modal');
+  renderProgress(progressFilter);
+  updateMainStats();
+  showToast('Status updated!');
+}
+
+// ===================== ROADMAP =====================
+function renderRoadmap(filter='all'){
+  const tracks=['SWE','AI / ML','DevOps','QA & Testing','Security','Content'];
+  const filtersEl=document.getElementById('roadmap-filters');
+  filtersEl.innerHTML='<button class="filter-btn '+(filter==='all'?'active':'')+'" onclick="renderRoadmap(\'all\')">All Tracks</button>'+
+    tracks.map(t=>`<button class="filter-btn ${filter===t?'active':''}" onclick="renderRoadmap('${t}')">${t}</button>`).join('');
+
+  const data=filter==='all'?ROADMAP_DATA:ROADMAP_DATA.filter(r=>r.track===filter);
+  const el=document.getElementById('roadmap-content');
+  el.innerHTML=data.map(r=>`
+    <div class="phase-card">
+      <div class="phase-header">
+        <span class="track-pill ${r.pill}">${r.track}</span>
+        <div>
+          <div class="phase-label">${r.phase.replace('\n',' · ')}</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:11px">
+        <div>
+          <div style="color:var(--txt3);text-transform:uppercase;letter-spacing:.8px;font-size:10px;margin-bottom:6px">Actions</div>
+          <div style="color:var(--txt);line-height:1.8">${r.actions.replace(/\n/g,'<br>')}</div>
+        </div>
+        <div>
+          <div style="color:var(--txt3);text-transform:uppercase;letter-spacing:.8px;font-size:10px;margin-bottom:6px">Resources</div>
+          <div style="color:var(--txt2);line-height:1.8;margin-bottom:8px">${r.resources}</div>
+          <div style="color:var(--txt3);text-transform:uppercase;letter-spacing:.8px;font-size:10px;margin-bottom:4px">Gaps Being Filled</div>
+          <div style="color:var(--txt2);font-size:10px">${r.gaps}</div>
+        </div>
+      </div>
+      <div class="milestone-tag">🏆 Milestone: ${r.milestone}</div>
+    </div>
+  `).join('');
+}
+
+// ===================== APPLICATIONS =====================
+function renderApplications(){
+  const apps=state.applications;
+  const stats={total:apps.length,applied:0,screening:0,interview:0,offers:0,rejected:0};
+  apps.forEach(a=>{
+    if(a.status.includes('Applied')){stats.applied++;}
+    else if(a.status.includes('Screening')){stats.screening++;}
+    else if(a.status.includes('Interview')){stats.interview++;}
+    else if(a.status.includes('Offer')){stats.offers++;}
+    else if(a.status.includes('Rejected')){stats.rejected++;}
+  });
+
+  document.getElementById('app-stats').innerHTML=`
+    <div class="app-stat"><div class="app-stat-n">${stats.total}</div><div class="app-stat-l">Total</div></div>
+    <div class="app-stat"><div class="app-stat-n" style="color:var(--green)">${stats.applied}</div><div class="app-stat-l">Applied</div></div>
+    <div class="app-stat"><div class="app-stat-n" style="color:#818cf8">${stats.screening}</div><div class="app-stat-l">Screening</div></div>
+    <div class="app-stat"><div class="app-stat-n" style="color:var(--amber)">${stats.interview}</div><div class="app-stat-l">Interview</div></div>
+    <div class="app-stat"><div class="app-stat-n" style="color:var(--pink)">${stats.offers}</div><div class="app-stat-l">Offers</div></div>
+    <div class="app-stat"><div class="app-stat-n" style="color:var(--red)">${stats.rejected}</div><div class="app-stat-l">Rejected</div></div>
+  `;
+
+  document.getElementById('app-tbody').innerHTML=apps.map((a,i)=>{
+    const sc=a.status.includes('Offer')?'s-offer':a.status.includes('Interview')?'s-interview':a.status.includes('Screening')?'s-screen':a.status.includes('Applied')?'s-applied':a.status.includes('Rejected')?'s-rejected':'s-notapplied';
+    return `<tr>
+      <td style="color:var(--txt);font-weight:700">${a.company}</td>
+      <td>${a.role}</td>
+      <td style="color:var(--txt3)">${a.date||'—'}</td>
+      <td><span class="status-badge ${sc}">${a.status}</span></td>
+      <td style="color:var(--txt3)">${a.interview||'—'}</td>
+      <td style="color:${needsFollowup(a.followup)?'var(--amber)':'var(--txt3)'}">${a.followup||'—'}</td>
+      <td style="color:var(--txt3);font-size:11px">${a.notes||'—'}</td>
+      <td><button class="edit-btn" onclick="editApp(${i})">Edit</button></td>
+    </tr>`;
+  }).join('');
+
+  updateMainStats();
+}
+
+function needsFollowup(date){
+  if(!date) return false;
+  return new Date(date)<=new Date();
+}
+
+let editAppIdx=-1;
+function openAddApp(){
+  editAppIdx=-1;
+  document.getElementById('app-company').value='';
+  document.getElementById('app-role').value='';
+  document.getElementById('app-date').value=new Date().toISOString().split('T')[0];
+  document.getElementById('app-status').value='⏳ Not Applied';
+  document.getElementById('app-followup').value='';
+  document.getElementById('app-notes').value='';
+  openModal('add-app-modal');
+}
+
+function editApp(i){
+  editAppIdx=i;
+  const a=state.applications[i];
+  document.getElementById('app-company').value=a.company;
+  document.getElementById('app-role').value=a.role;
+  document.getElementById('app-date').value=a.date||'';
+  document.getElementById('app-status').value=a.status;
+  document.getElementById('app-followup').value=a.followup||'';
+  document.getElementById('app-notes').value=a.notes||'';
+  openModal('add-app-modal');
+}
+
+function saveApp(){
+  const app={
+    company:document.getElementById('app-company').value,
+    role:document.getElementById('app-role').value,
+    date:document.getElementById('app-date').value,
+    status:document.getElementById('app-status').value,
+    interview:'',followup:document.getElementById('app-followup').value,
+    notes:document.getElementById('app-notes').value
+  };
+  if(editAppIdx>=0) state.applications[editAppIdx]=app;
+  else state.applications.push(app);
+  saveState();
+  closeModal('add-app-modal');
+  renderApplications();
+  showToast('Application saved!');
+}
+
+// ===================== COMPANIES =====================
+function renderCompanies(filter='',search=''){
+  const tiers=['All','🥇 Tier 1','🥈 Tier 2','🥉 Tier 3','💡 Startup','📡 Telecom','🏦 Bank','🏢 Enterprise'];
+  const filtersEl=document.getElementById('co-filters');
+  filtersEl.innerHTML=tiers.map(t=>`<button class="filter-btn ${(filter===t||(!filter&&t==='All'))?'active':''}" onclick="renderCompanies('${t==='All'?'':t}','${search}')">${t}</button>`).join('');
+
+  let cos=state.companies;
+  if(filter) cos=cos.filter(c=>c.tier.includes(filter.replace(/[🥇🥈🥉💡📡🏦🏢]/g,'').trim()));
+  if(search) cos=cos.filter(c=>c.name.toLowerCase().includes(search.toLowerCase())||c.tracks.toLowerCase().includes(search.toLowerCase())||c.tech.toLowerCase().includes(search.toLowerCase()));
+
+  document.getElementById('co-tbody').innerHTML=cos.map((c,i)=>{
+    const ti=c.tier.includes('Tier 1')?'tier1':c.tier.includes('Tier 2')?'tier2':c.tier.includes('Tier 3')?'tier3':c.tier.includes('Startup')?'startup-c':c.tier.includes('Telecom')?'telecom-c':'bank-c';
+    const sc=c.appStatus&&c.appStatus.includes('Applied')?'s-applied':c.appStatus&&c.appStatus.includes('Interview')?'s-interview':'s-notapplied';
+    const mustApply=c.priority.includes('MUST');
+    return `<tr>
+      <td style="color:var(--txt3)">${c.n}</td>
+      <td style="color:var(--txt);font-weight:700">${c.name}</td>
+      <td style="color:var(--txt3)">${c.city}</td>
+      <td class="${ti}">${c.tier}</td>
+      <td style="font-size:11px">${c.tracks}</td>
+      <td style="font-size:10px;color:var(--txt3)">${c.tech}</td>
+      <td><select style="background:var(--bg2);border:1px solid var(--border);border-radius:4px;color:var(--txt);font-size:10px;padding:2px 4px;font-family:var(--font)" onchange="updateCoStatus(${state.companies.indexOf(c)},this.value)">
+        <option ${!c.appStatus||c.appStatus==='⏳ Not Applied'?'selected':''}>⏳ Not Applied</option>
+        <option ${c.appStatus==='✅ Applied'?'selected':''}>✅ Applied</option>
+        <option ${c.appStatus==='📞 Screening'?'selected':''}>📞 Screening</option>
+        <option ${c.appStatus==='🎤 Interview'?'selected':''}>🎤 Interview</option>
+        <option ${c.appStatus==='🎉 Offer'?'selected':''}>🎉 Offer</option>
+        <option ${c.appStatus==='❌ Rejected'?'selected':''}>❌ Rejected</option>
+      </select></td>
+      <td style="color:${mustApply?'var(--red)':'var(--amber)'};">${c.priority}</td>
+    </tr>`;
+  }).join('');
+}
+
+function filterCompanies(val){
+  const search=val;
+  const activeFilt=document.querySelector('#co-filters .filter-btn.active');
+  const f=activeFilt?activeFilt.textContent.trim():'';
+  renderCompanies(f==='All'?'':f, search);
+}
+
+function updateCoStatus(idx,val){
+  state.companies[idx].appStatus=val;
+  saveState();
+  showToast('Status updated!');
+}
+
+// ===================== SPRINT =====================
+function renderSprint(){
+  const now=new Date();
+  const weekIdx=Math.min(7,Math.floor((now-SPRINT_START)/(7*24*60*60*1000)));
+
+  const healthEl=document.getElementById('sprint-health');
+  const done=state.progress.filter(t=>t.status==='✅ Done').length;
+  const total=state.progress.length;
+  const leet=state.leetcode.filter(l=>l.solved).length;
+  const applied=state.applications.filter(a=>!a.status.includes('Not Applied')).length;
+  healthEl.innerHTML=`
+    <div style="font-size:12px;display:flex;flex-direction:column;gap:10px">
+      <div><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span>Tasks Complete</span><span style="color:var(--cyan)">${done}/${total}</span></div><div class="bar-track"><div class="bar-fill" style="width:${Math.round(done/total*100)}%"></div></div></div>
+      <div><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span>LeetCode Problems</span><span style="color:var(--cyan)">${leet}/85</span></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,Math.round(leet/85*100))}%"></div></div></div>
+      <div><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span>Applications Sent</span><span style="color:var(--cyan)">${applied}/12</span></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,Math.round(applied/12*100))}%"></div></div></div>
+    </div>
+  `;
+
+  const weeksEl=document.getElementById('sprint-weeks');
+  weeksEl.innerHTML=SPRINT_WEEKS.map((w,i)=>{
+    const isCurrent=i===weekIdx;
+    const isDone=i<weekIdx;
+    const cls=isCurrent?'current':isDone?'done':'';
+    const statusCls=isCurrent?'w-current':isDone?'w-done':'w-upcoming';
+    const statusTxt=isCurrent?'🔄 In Progress':isDone?'✅ Done':'⏳ Upcoming';
+    return `<div class="sprint-week ${cls}">
+      <div class="week-num">${w.week}</div>
+      <div style="flex:1">
+        <div class="week-dates">${w.start} – ${w.end}</div>
+        <div class="week-focus" style="font-size:11px;color:var(--cyan)">${w.swe}</div>
+        <div class="week-focus" style="font-size:11px;color:#a78bfa;margin-top:2px">${w.ai}</div>
+      </div>
+      <div class="days-pill">Day ${w.days+1}–${w.days+7}</div>
+      <span class="week-status ${statusCls}">${statusTxt}</span>
+    </div>`;
+  }).join('');
+
+  const mlEl=document.getElementById('milestones-list');
+  mlEl.innerHTML=MILESTONES.map((m,i)=>`
+    <div class="milestone-row">
+      <div class="milestone-check ${state.milestones[i]?'done':''}" onclick="toggleMilestone(${i})"></div>
+      <div class="milestone-text ${state.milestones[i]?'':''}"><span style="${state.milestones[i]?'text-decoration:line-through;color:var(--txt3)':''}">${m.text}</span></div>
+      <div style="text-align:right">
+        <div class="milestone-date">${m.date}</div>
+        <div class="milestone-days" style="color:${state.milestones[i]?'var(--green)':'var(--cyan)'}">${state.milestones[i]?'✓ Done':'+'+m.days+'d'}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleMilestone(i){
+  state.milestones[i]=!state.milestones[i];
+  saveState();
+  renderSprint();
+  showToast(state.milestones[i]?'Milestone completed! 🎉':'Milestone unchecked');
+}
+
+// ===================== HABITS =====================
+function renderHabits(){
+  const done=state.habits.map(h=>h.checks.filter(Boolean).length);
+  const totalChecks=done.reduce((a,b)=>a+b,0);
+  const maxChecks=state.habits.length*6;
+  const streakDays=calcStreak();
+
+  document.getElementById('habit-summary').innerHTML=`
+    <div class="ps-box"><div class="ps-num" style="color:var(--green)">${totalChecks}</div><div class="ps-label">Total ✅</div></div>
+    <div class="ps-box"><div class="ps-num" style="color:var(--amber)">${streakDays}</div><div class="ps-label">🔥 Streak Days</div></div>
+    <div class="ps-box"><div class="ps-num" style="color:var(--cyan)">${Math.round(totalChecks/maxChecks*100)}%</div><div class="ps-label">Habit Score</div></div>
+  `;
+
+  let curWeek=0;
+  let html='';
+  state.habits.forEach((h,i)=>{
+    if(h.week!==curWeek){
+      curWeek=h.week;
+      html+=`<tr class="week-row-sep"><td colspan="8">— Week ${h.week} —</td></tr>`;
+    }
+    const now=new Date();
+    const hDate=new Date(SPRINT_START);
+    hDate.setDate(hDate.getDate()+i);
+    const isPast=hDate<=now;
+    html+=`<tr>
+      <td style="white-space:nowrap;color:${isPast?'var(--txt)':'var(--txt3)'}">${h.date}</td>
+      <td style="color:var(--txt3)">Wk ${h.week}</td>
+      ${h.checks.map((c,j)=>`<td style="text-align:center"><button class="habit-check ${c?'done':''}" onclick="toggleHabit(${i},${j})">${c?'✓':''}</button></td>`).join('')}
+    </tr>`;
+  });
+  document.getElementById('habits-tbody').innerHTML=html;
+}
+
+function calcStreak(){
+  const now=new Date();
+  let streak=0;
+  for(let i=state.habits.length-1;i>=0;i--){
+    const d=new Date(SPRINT_START);
+    d.setDate(d.getDate()+i);
+    if(d>now) continue;
+    if(state.habits[i].checks.some(Boolean)) streak++;
+    else break;
+  }
+  return streak;
+}
+
+function toggleHabit(day,col){
+  state.habits[day].checks[col]=!state.habits[day].checks[col];
+  saveState();
+  renderHabits();
+}
+
+// ===================== LEETCODE =====================
+function renderLeetCode(){
+  const problems=state.leetcode;
+  const easy=problems.filter(p=>p.diff==='Easy'&&p.solved).length;
+  const med=problems.filter(p=>p.diff==='Medium'&&p.solved).length;
+  const hard=problems.filter(p=>p.diff==='Hard'&&p.solved).length;
+  const total=easy+med+hard;
+
+  document.getElementById('lc-stats').innerHTML=`
+    <div class="lc-stat"><div class="lc-big lc-easy">${easy}</div><div style="font-size:11px;color:var(--green);margin-top:4px">Easy</div></div>
+    <div class="lc-stat"><div class="lc-big lc-medium">${med}</div><div style="font-size:11px;color:var(--amber);margin-top:4px">Medium</div></div>
+    <div class="lc-stat"><div class="lc-big lc-hard">${hard}</div><div style="font-size:11px;color:var(--red);margin-top:4px">Hard</div></div>
+    <div class="lc-stat" style="grid-column:span 3;display:flex;align-items:center;justify-content:center;gap:20px">
+      <div style="text-align:center"><div class="lc-big" style="color:var(--cyan)">${total}</div><div style="font-size:11px;color:var(--txt3)">Total Solved</div></div>
+      <div style="text-align:center"><div class="lc-big" style="color:var(--violet)">${Math.round(total/85*100)}%</div><div style="font-size:11px;color:var(--txt3)">of 85 Goal</div></div>
+    </div>
+  `;
+
+  const milestones=[
+    {label:'End of Week 1',target:10,n:10},
+    {label:'End of Week 2',target:24,n:24},
+    {label:'End of Week 3',target:38,n:38},
+    {label:'End of Week 4',target:52,n:52},
+    {label:'End of Week 6',target:70,n:70},
+    {label:'End of Week 8',target:85,n:85},
+  ];
+  document.getElementById('lc-milestones').innerHTML=milestones.map(m=>`
+    <div style="display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)">
+      <span style="font-size:11px;color:var(--txt);min-width:120px">${m.label}</span>
+      <div class="bar-track" style="flex:1"><div class="bar-fill" style="width:${Math.min(100,Math.round(total/m.n*100))}%"></div></div>
+      <span style="font-size:11px;color:${total>=m.n?'var(--green)':'var(--txt3)'};">${total}/${m.n} ${total>=m.n?'✓':''}</span>
+    </div>
+  `).join('');
+
+  document.getElementById('lc-tbody').innerHTML=problems.map((p,i)=>{
+    const dc=p.diff==='Easy'?'difficulty-e':p.diff==='Medium'?'difficulty-m':'difficulty-h';
+    return `<tr>
+      <td style="color:var(--txt3)">${p.n}</td>
+      <td style="color:var(--txt)">${p.name}</td>
+      <td><span class="status-badge ${dc}">${p.diff}</span></td>
+      <td><span class="tag">${p.cat}</span></td>
+      <td style="color:var(--txt3)">${p.date||'—'}</td>
+      <td style="color:var(--txt3)">${p.mins||'—'}</td>
+      <td style="text-align:center"><button class="habit-check ${p.solved?'done':''}" onclick="toggleLC(${i})" style="width:24px;height:24px;font-size:12px">${p.solved?'✓':''}</button></td>
+      <td style="font-size:11px;color:var(--txt2)">${p.insight||'—'}</td>
+    </tr>`;
+  }).join('');
+}
+
+function toggleLC(i){
+  state.leetcode[i].solved=!state.leetcode[i].solved;
+  if(state.leetcode[i].solved&&!state.leetcode[i].date) state.leetcode[i].date=new Date().toISOString().split('T')[0];
+  saveState();
+  renderLeetCode();
+  updateMainStats();
+}
+
+function openAddLC(){
+  document.getElementById('lc-name').value='';
+  document.getElementById('lc-diff').value='Easy';
+  document.getElementById('lc-time').value='';
+  document.getElementById('lc-insight').value='';
+  openModal('add-lc-modal');
+}
+
+function saveLeetCode(){
+  const n=state.leetcode.length+1;
+  state.leetcode.push({
+    n,name:document.getElementById('lc-name').value,
+    diff:document.getElementById('lc-diff').value,
+    cat:document.getElementById('lc-cat').value,
+    date:new Date().toISOString().split('T')[0],
+    mins:document.getElementById('lc-time').value,
+    solved:false,
+    insight:document.getElementById('lc-insight').value
+  });
+  saveState();
+  closeModal('add-lc-modal');
+  renderLeetCode();
+  showToast('Problem logged!');
+}
+
+// ===================== NETWORKING =====================
+function renderNetworking(){
+  document.getElementById('net-tbody').innerHTML=state.networking.map((n,i)=>`
+    <tr>
+      <td style="color:var(--txt);font-weight:700">${n.company}</td>
+      <td>${n.contact}</td>
+      <td style="color:var(--txt3)">${n.role}</td>
+      <td style="font-size:11px;color:var(--txt3)">${n.connected||'—'}</td>
+      <td>${n.sent}</td>
+      <td>${n.response}</td>
+      <td style="color:var(--txt3)">${n.notes||'—'}</td>
+      <td><button class="edit-btn" onclick="toggleNetSent(${i})">Sent</button></td>
+    </tr>
+  `).join('');
+}
+
+function toggleNetSent(i){
+  state.networking[i].sent=state.networking[i].sent.includes('No')?'✅ Yes':'⬜ No';
+  if(state.networking[i].sent.includes('Yes')) state.networking[i].connected=new Date().toISOString().split('T')[0];
+  saveState();
+  renderNetworking();
+  showToast('Networking updated!');
+}
+
+// ===================== AI CHAT =====================
+const PROVIDERS = [
+  {key:'gemini',name:'Gemini',icon:'🔵'},
+  {key:'openai',name:'OpenAI',icon:'🟢'},
+  {key:'claude',name:'Claude',icon:'🟠'},
+  {key:'grok',name:'Grok',icon:'⚫'},
+  {key:'github',name:'GitHub Models',icon:'🐱'},
+];
+
+const QUICK_PROMPTS = [
+  'Tell me about yourself — help me answer this',
+  'Review my MindSnap project description',
+  'Practice LeetCode Two Sum',
+  'Write a LinkedIn post about SafeText AI',
+  'Help me prep for IFS SWE interview',
+  'Explain LoRA fine-tuning simply',
+];
+
+let chatHistory = [];
+
+function initChat(){
+  renderApiPanel();
+  document.getElementById('provider-order').innerHTML=PROVIDERS.map((p,i)=>`${i+1}. ${p.icon} ${p.name}`).join('\n');
+  document.getElementById('quick-prompts').innerHTML=QUICK_PROMPTS.map(q=>`
+    <button class="filter-btn" style="text-align:left;font-size:10px;padding:5px 10px" onclick="setPrompt(this)">${q}</button>
+  `).join('');
+}
+
+function renderApiPanel(){
+  document.getElementById('api-keys-panel').innerHTML=PROVIDERS.map(p=>`
+    <div class="api-item">
+      <div class="api-label">
+        <span>${p.icon} ${p.name}</span>
+        <div class="api-status ${state.apiKeys[p.key]?'ok':''}" id="dot-${p.key}"></div>
+      </div>
+      <input class="api-key-input" type="password" placeholder="API key..." id="apikey-${p.key}" value="${state.apiKeys[p.key]||''}" onchange="updateApiKey('${p.key}',this.value)">
+    </div>
+  `).join('');
+}
+
+function updateApiKey(k,v){
+  state.apiKeys[k]=v.trim();
+  saveState();
+  document.getElementById('dot-'+k).className='api-status'+(v.trim()?' ok':'');
+}
+
+function setPrompt(btn){
+  document.getElementById('chat-input').value=btn.textContent;
+  document.getElementById('chat-input').focus();
+}
+
+function chatKeyDown(e){
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat();}
+}
+
+async function sendChat(){
+  const input=document.getElementById('chat-input');
+  const msg=input.value.trim();
+  if(!msg) return;
+  input.value='';
+
+  appendMsg('user',msg,'You','');
+  chatHistory.push({role:'user',content:msg});
+
+  const typing=appendTyping();
+  const result=await callAI(msg);
+  typing.remove();
+
+  const response=result.text||'Sorry, I could not get a response.';
+  appendMsg('ai',response,result.provider||'AI',result.provider||'');
+  chatHistory.push({role:'assistant',content:response});
+  if(chatHistory.length>20) chatHistory=chatHistory.slice(-20);
+}
+
+function appendMsg(role,text,label,provider){
+  const el=document.createElement('div');
+  el.className='msg msg-'+role;
+  if(role==='user'){
+    el.innerHTML=`<div class="msg-bubble">${escapeHtml(text)}</div>`;
+  } else {
+    el.innerHTML=`<div class="msg-avatar">🤖</div><div>
+      <div class="msg-bubble">${formatMsgText(text)}</div>
+      ${provider?`<div class="provider-indicator"><div class="provider-dot"></div>${provider}</div>`:''}
+    </div>`;
+  }
+  const msgs=document.getElementById('chat-messages');
+  msgs.appendChild(el);
+  msgs.scrollTop=msgs.scrollHeight;
+  return el;
+}
+
+function appendTyping(){
+  const el=document.createElement('div');
+  el.className='typing-indicator';
+  el.innerHTML='<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+  document.getElementById('chat-messages').appendChild(el);
+  document.getElementById('chat-messages').scrollTop=99999;
+  return el;
+}
+
+function formatMsgText(t){
+  return escapeHtml(t).replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/`(.*?)`/g,'<code style="background:var(--bg2);padding:1px 5px;border-radius:3px">$1</code>');
+}
+
+function escapeHtml(t){
+  return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+const SYSTEM_PROMPT = `You are an AI assistant for Chaheth Senevirathne, a final-year BSc Computer Science student at the University of Bedfordshire based in Sri Lanka. He is in an 8-week sprint to land a software engineering or AI/ML internship by May 2026. His key projects: MindSnap (full-stack AI second brain with FastAPI+React+PostgreSQL), SafeText AI (DistilBERT+LoRA TinyLlama adversarial text detection, 86.39% accuracy), DevLog API (REST API with CI/CD). Target companies: IFS, Sysco LABS, WSO2, 99X, Calcey, Zone24x7, Daraz, PickMe. He needs help with interview prep, LeetCode, cover letters, technical writing, and career advice. Be concise, practical, and encouraging.`;
+
+async function callAI(msg){
+  const providers=PROVIDERS.filter(p=>state.apiKeys[p.key]);
+  if(!providers.length) return {text:"⚠️ No API keys set. Open Settings (⚙️) to add your API keys for Gemini, OpenAI, Claude, Grok, or GitHub Models.",provider:'System'};
+
+  for(const p of providers){
+    try{
+      const r=await callProvider(p.key,msg);
+      if(r) return {text:r,provider:p.name};
+    } catch(e){
+      console.warn(`${p.name} failed:`,e.message);
+      continue;
+    }
+  }
+  return {text:"All configured AI providers are currently unavailable or rate limited. Please try again later.",provider:'System'};
+}
+
+async function callProvider(key, msg){
+  switch(key){
+    case 'gemini': return await callGemini(msg);
+    case 'openai': return await callOpenAI(msg);
+    case 'claude': return await callClaude(msg);
+    case 'grok': return await callGrok(msg);
+    case 'github': return await callGitHub(msg);
+    default: throw new Error('Unknown provider');
+  }
+}
+
+async function callGemini(msg){
+  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${state.apiKeys.gemini}`,{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      system_instruction:{parts:[{text:SYSTEM_PROMPT}]},
+      contents:chatHistory.slice(-10).concat([{role:'user',parts:[{text:msg}]}]).map(m=>({role:m.role==='assistant'?'model':m.role,parts:[{text:m.content}]}))
+    })
+  });
+  if(!r.ok){const e=await r.json();throw new Error(e.error?.message||r.status);}
+  const d=await r.json();
+  return d.candidates?.[0]?.content?.parts?.[0]?.text||null;
+}
+
+async function callOpenAI(msg){
+  const r=await fetch('https://api.openai.com/v1/chat/completions',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Authorization':'Bearer '+state.apiKeys.openai},
+    body:JSON.stringify({
+      model:'gpt-4o-mini',max_tokens:1000,
+      messages:[{role:'system',content:SYSTEM_PROMPT},...chatHistory.slice(-10),{role:'user',content:msg}]
+    })
+  });
+  if(!r.ok){const e=await r.json();throw new Error(e.error?.message||r.status);}
+  const d=await r.json();
+  return d.choices?.[0]?.message?.content||null;
+}
+
+async function callClaude(msg){
+  const r=await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','x-api-key':state.apiKeys.claude,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({
+      model:'claude-sonnet-4-5',max_tokens:1000,system:SYSTEM_PROMPT,
+      messages:[...chatHistory.slice(-10),{role:'user',content:msg}]
+    })
+  });
+  if(!r.ok){const e=await r.json();throw new Error(e.error?.message||r.status);}
+  const d=await r.json();
+  return d.content?.[0]?.text||null;
+}
+
+async function callGrok(msg){
+  const r=await fetch('https://api.x.ai/v1/chat/completions',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Authorization':'Bearer '+state.apiKeys.grok},
+    body:JSON.stringify({
+      model:'grok-beta',max_tokens:1000,
+      messages:[{role:'system',content:SYSTEM_PROMPT},...chatHistory.slice(-10),{role:'user',content:msg}]
+    })
+  });
+  if(!r.ok){const e=await r.json();throw new Error(e.error?.message||r.status);}
+  const d=await r.json();
+  return d.choices?.[0]?.message?.content||null;
+}
+
+async function callGitHub(msg){
+  const r=await fetch('https://models.inference.ai.azure.com/chat/completions',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Authorization':'Bearer '+state.apiKeys.github},
+    body:JSON.stringify({
+      model:'gpt-4o-mini',max_tokens:1000,
+      messages:[{role:'system',content:SYSTEM_PROMPT},...chatHistory.slice(-10),{role:'user',content:msg}]
+    })
+  });
+  if(!r.ok){const e=await r.json();throw new Error(e.error?.message||r.status);}
+  const d=await r.json();
+  return d.choices?.[0]?.message?.content||null;
+}
+
+// ===================== SETTINGS =====================
+function openSettings(){
+  document.getElementById('api-key-fields').innerHTML=PROVIDERS.map(p=>`
+    <div class="form-row">
+      <label>${p.icon} ${p.name} API Key</label>
+      <input type="password" id="setting-${p.key}" placeholder="Enter ${p.name} API key..." value="${state.apiKeys[p.key]||''}">
+    </div>
+  `).join('');
+  openModal('settings-modal');
+}
+
+function saveSettings(){
+  PROVIDERS.forEach(p=>{
+    const val=document.getElementById('setting-'+p.key)?.value?.trim();
+    if(val!==undefined) state.apiKeys[p.key]=val;
+  });
+  saveState();
+  renderApiPanel();
+  closeModal('settings-modal');
+  showToast('Settings saved!');
+}
+
+// ===================== MODALS =====================
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-overlay').forEach(m=>{
+  m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');});
+});
+
+// ===================== TOAST =====================
+function showToast(msg,isErr=false){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.className='toast'+(isErr?' err':'');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// ===================== KEYBOARD SHORTCUTS =====================
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') document.querySelectorAll('.modal-overlay.open').forEach(m=>m.classList.remove('open'));
+});
+</script>
+</body>
+</html>
